@@ -1,0 +1,293 @@
+﻿
+Running 63 tests using 4 workers
+
+[1/63] [ui-chromium] › tests\ui\auth.ui.spec.ts:11:3 › UI - Authentication › a user created through the API is already signed in (no login screen) @smoke @ui @auth
+[2/63] [ui-chromium] › tests\ui\auth.ui.spec.ts:24:3 › UI - Authentication › a signed-in user can sign out @regression @ui @auth
+[3/63] [ui-chromium] › tests\ui\auth.ui.spec.ts:4:3 › UI - Authentication › a registered user can sign in through the login form @smoke @ui @auth
+[4/63] [ui-chromium] › tests\ui\auth.ui.spec.ts:18:3 › UI - Authentication › a visitor without a session is sent to the login page @regression @ui @auth
+[5/63] [ui-chromium] › tests\ui\auth.ui.spec.ts:34:3 › UI - Authentication › the login screen rejects a wrong password @regression @ui @auth
+[6/63] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:6:3 › UI - Cart › a cart prepared through the API is shown in the UI @smoke @ui @cart
+[7/63] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:13:3 › UI - Cart › cart total equals the unit price from the API @regression @ui @cart
+[8/63] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:19:3 › UI - Cart › changing the quantity updates line price and total @regression @ui @cart
+[9/63] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:32:3 › UI - Checkout › the app fills street, city and state from the postcode @regression @ui @checkout
+[10/63] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:44:3 › UI - Checkout › a signed-in user can place an order, and the API has it @smoke @ui @e2e @checkout
+[11/63] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:54:3 › UI - Checkout › a placed order carries the cart total @regression @ui @checkout
+[12/63] [ui-chromium] › tests\ui\catalog.ui.spec.ts:4:3 › UI - Catalog and product page › home page lists products with names and prices @smoke @ui @catalog
+[13/63] [ui-chromium] › tests\ui\catalog.ui.spec.ts:12:3 › UI - Catalog and product page › search narrows the list to matching products @regression @ui @catalog
+[14/63] [ui-chromium] › tests\ui\catalog.ui.spec.ts:27:3 › UI - Catalog and product page › opening a product shows its detail page @smoke @ui @catalog
+[15/63] [ui-chromium] › tests\ui\catalog.ui.spec.ts:38:3 › UI - Catalog and product page › the UI shows the same product the API returns @regression @ui @catalog
+[16/63] [ui-chromium] › tests\ui\catalog.ui.spec.ts:45:3 › UI - Catalog and product page › adding a product updates the cart badge @smoke @ui @cart
+[17/63] [ui-chromium] › tests\ui\mocked-network.ui.spec.ts:14:3 › UI - Catalog under controlled network conditions › shows a "no products" message when the API returns an empty list @regression @ui @catalog @mocked
+[18/63] [ui-chromium] › tests\ui\mocked-network.ui.spec.ts:25:3 › UI - Catalog under controlled network conditions › renders exactly the products the API sends (data from a mock) @regression @ui @catalog @mocked
+[19/63] [ui-chromium] › tests\ui\mocked-network.ui.spec.ts:51:3 › UI - Catalog under controlled network conditions › still renders products when the API is slow @regression @ui @catalog @mocked
+  1) [ui-chromium] › tests\ui\catalog.ui.spec.ts:27:3 › UI - Catalog and product page › opening a product shows its detail page @smoke @ui @catalog 
+
+    Error: expect(locator).toBeEnabled() failed
+
+    Locator:  getByTestId('add-to-cart')
+    Expected: enabled
+    Received: disabled
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeEnabled" getByTestId('add-to-cart') with timeout 5000ms
+      - waiting for getByTestId('add-to-cart')
+        14 × locator resolved to <button disabled id="btn-add-to-cart" data-test="add-to-cart" class="btn-success btn" _ngcontent-ng-c2605822289="">…</button>
+           - unexpected value "disabled"
+
+
+      33 |     await expect(page).toHaveURL(/\/product\//);
+      34 |     await expect(productPage.name).toHaveText(firstName);
+    > 35 |     await expect(productPage.addToCartButton).toBeEnabled();
+         |                                               ^
+      36 |   });
+      37 |
+      38 |   test('the UI shows the same product the API returns', { tag: ['@regression', '@ui', '@catalog'] }, async ({ productPage, inStockProduct }) => {
+        at D:\nosave\Playwirght\tests\ui\catalog.ui.spec.ts:35:47
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\catalog.ui-UI---Catalog-an-b3276-oduct-shows-its-detail-page-ui-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\catalog.ui-UI---Catalog-an-b3276-oduct-shows-its-detail-page-ui-chromium\error-context.md
+
+
+[20/63] [ui-chromium] › tests\ui\mocked-network.ui.spec.ts:73:3 › UI - Catalog under controlled network conditions › UI-DEF-1: tells the user when the product list fails to load @ui @catalog @mocked @known-defect
+[21/63] [ui-chromium] › tests\ui\mocked-network.ui.spec.ts:63:3 › UI - Catalog under controlled network conditions › keeps the request that the UI sends observable @regression @ui @catalog @mocked
+[22/63] [ui-chromium] › tests\ui\auth.ui.spec.ts:4:3 › UI - Authentication › a registered user can sign in through the login form @smoke @ui @auth
+[23/63] [ui-chromium] › tests\ui\auth.ui.spec.ts:11:3 › UI - Authentication › a user created through the API is already signed in (no login screen) @smoke @ui @auth
+[24/63] [ui-chromium] › tests\ui\auth.ui.spec.ts:18:3 › UI - Authentication › a visitor without a session is sent to the login page @regression @ui @auth
+  2) [ui-chromium] › tests\ui\catalog.ui.spec.ts:45:3 › UI - Catalog and product page › adding a product updates the cart badge @smoke @ui @cart 
+
+    TimeoutError: locator.fill: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for getByTestId('quantity')
+        - locator resolved to <input min="1" max="99" disabled type="number" id="quantity-input" data-test="quantity" aria-labelledby="Quantity" _ngcontent-ng-c2605822289="" class="form-control ng-untouched ng-pristine"/>
+        - fill("2")
+      - attempting fill action
+        2 × waiting for element to be visible, enabled and editable
+          - element is not enabled
+        - retrying fill action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and editable
+          - element is not enabled
+        - retrying fill action
+          - waiting 100ms
+        27 × waiting for element to be visible, enabled and editable
+           - element is not enabled
+         - retrying fill action
+           - waiting 500ms
+
+
+       at ..\src\pages\ProductPage.ts:26
+
+      24 |
+      25 |   async addToCart(quantity = 1): Promise<void> {
+    > 26 |     await this.quantity.fill(String(quantity));
+         |                         ^
+      27 |     await this.addToCartButton.click();
+      28 |   }
+      29 | }
+        at ProductPage.addToCart (D:\nosave\Playwirght\src\pages\ProductPage.ts:26:25)
+        at D:\nosave\Playwirght\tests\ui\catalog.ui.spec.ts:48:23
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\catalog.ui-UI---Catalog-an-2f4d5-duct-updates-the-cart-badge-ui-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\catalog.ui-UI---Catalog-an-2f4d5-duct-updates-the-cart-badge-ui-chromium\error-context.md
+
+
+[25/63] [ui-chromium] › tests\ui\auth.ui.spec.ts:34:3 › UI - Authentication › the login screen rejects a wrong password @regression @ui @auth
+[26/63] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:6:3 › UI - Cart › a cart prepared through the API is shown in the UI @smoke @ui @cart
+[27/63] [ui-chromium] › tests\ui\auth.ui.spec.ts:24:3 › UI - Authentication › a signed-in user can sign out @regression @ui @auth
+[28/63] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:13:3 › UI - Cart › cart total equals the unit price from the API @regression @ui @cart
+[29/63] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:19:3 › UI - Cart › changing the quantity updates line price and total @regression @ui @cart
+[30/63] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:32:3 › UI - Checkout › the app fills street, city and state from the postcode @regression @ui @checkout
+[31/63] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:44:3 › UI - Checkout › a signed-in user can place an order, and the API has it @smoke @ui @e2e @checkout
+[32/63] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:54:3 › UI - Checkout › a placed order carries the cart total @regression @ui @checkout
+[33/63] [ui-chromium] › tests\ui\catalog.ui.spec.ts:4:3 › UI - Catalog and product page › home page lists products with names and prices @smoke @ui @catalog
+[34/63] [ui-chromium] › tests\ui\catalog.ui.spec.ts:12:3 › UI - Catalog and product page › search narrows the list to matching products @regression @ui @catalog
+[35/63] [ui-chromium] › tests\ui\catalog.ui.spec.ts:27:3 › UI - Catalog and product page › opening a product shows its detail page @smoke @ui @catalog
+[36/63] [ui-chromium] › tests\ui\catalog.ui.spec.ts:38:3 › UI - Catalog and product page › the UI shows the same product the API returns @regression @ui @catalog
+[37/63] [ui-chromium] › tests\ui\catalog.ui.spec.ts:45:3 › UI - Catalog and product page › adding a product updates the cart badge @smoke @ui @cart
+[38/63] [ui-chromium] › tests\ui\mocked-network.ui.spec.ts:14:3 › UI - Catalog under controlled network conditions › shows a "no products" message when the API returns an empty list @regression @ui @catalog @mocked
+[39/63] [ui-chromium] › tests\ui\mocked-network.ui.spec.ts:25:3 › UI - Catalog under controlled network conditions › renders exactly the products the API sends (data from a mock) @regression @ui @catalog @mocked
+[40/63] [ui-chromium] › tests\ui\mocked-network.ui.spec.ts:51:3 › UI - Catalog under controlled network conditions › still renders products when the API is slow @regression @ui @catalog @mocked
+[41/63] [ui-chromium] › tests\ui\mocked-network.ui.spec.ts:63:3 › UI - Catalog under controlled network conditions › keeps the request that the UI sends observable @regression @ui @catalog @mocked
+  3) [ui-chromium] › tests\ui\catalog.ui.spec.ts:27:3 › UI - Catalog and product page › opening a product shows its detail page @smoke @ui @catalog 
+
+    Error: expect(locator).toBeEnabled() failed
+
+    Locator:  getByTestId('add-to-cart')
+    Expected: enabled
+    Received: disabled
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeEnabled" getByTestId('add-to-cart') with timeout 5000ms
+      - waiting for getByTestId('add-to-cart')
+        14 × locator resolved to <button disabled id="btn-add-to-cart" data-test="add-to-cart" class="btn-success btn" _ngcontent-ng-c2605822289="">…</button>
+           - unexpected value "disabled"
+
+
+      33 |     await expect(page).toHaveURL(/\/product\//);
+      34 |     await expect(productPage.name).toHaveText(firstName);
+    > 35 |     await expect(productPage.addToCartButton).toBeEnabled();
+         |                                               ^
+      36 |   });
+      37 |
+      38 |   test('the UI shows the same product the API returns', { tag: ['@regression', '@ui', '@catalog'] }, async ({ productPage, inStockProduct }) => {
+        at D:\nosave\Playwirght\tests\ui\catalog.ui.spec.ts:35:47
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\catalog.ui-UI---Catalog-an-b3276-oduct-shows-its-detail-page-ui-chromium-repeat1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\catalog.ui-UI---Catalog-an-b3276-oduct-shows-its-detail-page-ui-chromium-repeat1\error-context.md
+
+
+[42/63] [ui-chromium] › tests\ui\mocked-network.ui.spec.ts:73:3 › UI - Catalog under controlled network conditions › UI-DEF-1: tells the user when the product list fails to load @ui @catalog @mocked @known-defect
+[43/63] [ui-chromium] › tests\ui\auth.ui.spec.ts:4:3 › UI - Authentication › a registered user can sign in through the login form @smoke @ui @auth
+[44/63] [ui-chromium] › tests\ui\auth.ui.spec.ts:11:3 › UI - Authentication › a user created through the API is already signed in (no login screen) @smoke @ui @auth
+  4) [ui-chromium] › tests\ui\catalog.ui.spec.ts:45:3 › UI - Catalog and product page › adding a product updates the cart badge @smoke @ui @cart 
+
+    TimeoutError: locator.fill: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for getByTestId('quantity')
+        - locator resolved to <input min="1" max="99" disabled type="number" id="quantity-input" data-test="quantity" aria-labelledby="Quantity" _ngcontent-ng-c2605822289="" class="form-control ng-untouched ng-pristine"/>
+        - fill("2")
+      - attempting fill action
+        2 × waiting for element to be visible, enabled and editable
+          - element is not enabled
+        - retrying fill action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and editable
+          - element is not enabled
+        - retrying fill action
+          - waiting 100ms
+        27 × waiting for element to be visible, enabled and editable
+           - element is not enabled
+         - retrying fill action
+           - waiting 500ms
+
+
+       at ..\src\pages\ProductPage.ts:26
+
+      24 |
+      25 |   async addToCart(quantity = 1): Promise<void> {
+    > 26 |     await this.quantity.fill(String(quantity));
+         |                         ^
+      27 |     await this.addToCartButton.click();
+      28 |   }
+      29 | }
+        at ProductPage.addToCart (D:\nosave\Playwirght\src\pages\ProductPage.ts:26:25)
+        at D:\nosave\Playwirght\tests\ui\catalog.ui.spec.ts:48:23
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\catalog.ui-UI---Catalog-an-2f4d5-duct-updates-the-cart-badge-ui-chromium-repeat1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\catalog.ui-UI---Catalog-an-2f4d5-duct-updates-the-cart-badge-ui-chromium-repeat1\error-context.md
+
+
+[45/63] [ui-chromium] › tests\ui\auth.ui.spec.ts:34:3 › UI - Authentication › the login screen rejects a wrong password @regression @ui @auth
+[46/63] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:6:3 › UI - Cart › a cart prepared through the API is shown in the UI @smoke @ui @cart
+[47/63] [ui-chromium] › tests\ui\auth.ui.spec.ts:18:3 › UI - Authentication › a visitor without a session is sent to the login page @regression @ui @auth
+[48/63] [ui-chromium] › tests\ui\auth.ui.spec.ts:24:3 › UI - Authentication › a signed-in user can sign out @regression @ui @auth
+[49/63] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:13:3 › UI - Cart › cart total equals the unit price from the API @regression @ui @cart
+[50/63] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:19:3 › UI - Cart › changing the quantity updates line price and total @regression @ui @cart
+[51/63] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:32:3 › UI - Checkout › the app fills street, city and state from the postcode @regression @ui @checkout
+[52/63] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:44:3 › UI - Checkout › a signed-in user can place an order, and the API has it @smoke @ui @e2e @checkout
+[53/63] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:54:3 › UI - Checkout › a placed order carries the cart total @regression @ui @checkout
+[54/63] [ui-chromium] › tests\ui\catalog.ui.spec.ts:4:3 › UI - Catalog and product page › home page lists products with names and prices @smoke @ui @catalog
+[55/63] [ui-chromium] › tests\ui\catalog.ui.spec.ts:12:3 › UI - Catalog and product page › search narrows the list to matching products @regression @ui @catalog
+[56/63] [ui-chromium] › tests\ui\catalog.ui.spec.ts:27:3 › UI - Catalog and product page › opening a product shows its detail page @smoke @ui @catalog
+[57/63] [ui-chromium] › tests\ui\catalog.ui.spec.ts:38:3 › UI - Catalog and product page › the UI shows the same product the API returns @regression @ui @catalog
+[58/63] [ui-chromium] › tests\ui\catalog.ui.spec.ts:45:3 › UI - Catalog and product page › adding a product updates the cart badge @smoke @ui @cart
+[59/63] [ui-chromium] › tests\ui\mocked-network.ui.spec.ts:14:3 › UI - Catalog under controlled network conditions › shows a "no products" message when the API returns an empty list @regression @ui @catalog @mocked
+[60/63] [ui-chromium] › tests\ui\mocked-network.ui.spec.ts:25:3 › UI - Catalog under controlled network conditions › renders exactly the products the API sends (data from a mock) @regression @ui @catalog @mocked
+[61/63] [ui-chromium] › tests\ui\mocked-network.ui.spec.ts:51:3 › UI - Catalog under controlled network conditions › still renders products when the API is slow @regression @ui @catalog @mocked
+[62/63] [ui-chromium] › tests\ui\mocked-network.ui.spec.ts:63:3 › UI - Catalog under controlled network conditions › keeps the request that the UI sends observable @regression @ui @catalog @mocked
+  5) [ui-chromium] › tests\ui\catalog.ui.spec.ts:27:3 › UI - Catalog and product page › opening a product shows its detail page @smoke @ui @catalog 
+
+    Error: expect(locator).toBeEnabled() failed
+
+    Locator:  getByTestId('add-to-cart')
+    Expected: enabled
+    Received: disabled
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeEnabled" getByTestId('add-to-cart') with timeout 5000ms
+      - waiting for getByTestId('add-to-cart')
+        14 × locator resolved to <button disabled id="btn-add-to-cart" data-test="add-to-cart" class="btn-success btn" _ngcontent-ng-c2605822289="">…</button>
+           - unexpected value "disabled"
+
+
+      33 |     await expect(page).toHaveURL(/\/product\//);
+      34 |     await expect(productPage.name).toHaveText(firstName);
+    > 35 |     await expect(productPage.addToCartButton).toBeEnabled();
+         |                                               ^
+      36 |   });
+      37 |
+      38 |   test('the UI shows the same product the API returns', { tag: ['@regression', '@ui', '@catalog'] }, async ({ productPage, inStockProduct }) => {
+        at D:\nosave\Playwirght\tests\ui\catalog.ui.spec.ts:35:47
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\catalog.ui-UI---Catalog-an-b3276-oduct-shows-its-detail-page-ui-chromium-repeat2\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\catalog.ui-UI---Catalog-an-b3276-oduct-shows-its-detail-page-ui-chromium-repeat2\error-context.md
+
+
+[63/63] [ui-chromium] › tests\ui\mocked-network.ui.spec.ts:73:3 › UI - Catalog under controlled network conditions › UI-DEF-1: tells the user when the product list fails to load @ui @catalog @mocked @known-defect
+  6) [ui-chromium] › tests\ui\catalog.ui.spec.ts:45:3 › UI - Catalog and product page › adding a product updates the cart badge @smoke @ui @cart 
+
+    TimeoutError: locator.fill: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for getByTestId('quantity')
+        - locator resolved to <input min="1" max="99" disabled type="number" id="quantity-input" data-test="quantity" aria-labelledby="Quantity" _ngcontent-ng-c2605822289="" class="form-control ng-untouched ng-pristine"/>
+        - fill("2")
+      - attempting fill action
+        2 × waiting for element to be visible, enabled and editable
+          - element is not enabled
+        - retrying fill action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and editable
+          - element is not enabled
+        - retrying fill action
+          - waiting 100ms
+        27 × waiting for element to be visible, enabled and editable
+           - element is not enabled
+         - retrying fill action
+           - waiting 500ms
+
+
+       at ..\src\pages\ProductPage.ts:26
+
+      24 |
+      25 |   async addToCart(quantity = 1): Promise<void> {
+    > 26 |     await this.quantity.fill(String(quantity));
+         |                         ^
+      27 |     await this.addToCartButton.click();
+      28 |   }
+      29 | }
+        at ProductPage.addToCart (D:\nosave\Playwirght\src\pages\ProductPage.ts:26:25)
+        at D:\nosave\Playwirght\tests\ui\catalog.ui.spec.ts:48:23
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\catalog.ui-UI---Catalog-an-2f4d5-duct-updates-the-cart-badge-ui-chromium-repeat2\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\catalog.ui-UI---Catalog-an-2f4d5-duct-updates-the-cart-badge-ui-chromium-repeat2\error-context.md
+
+
+  6 failed
+    [ui-chromium] › tests\ui\catalog.ui.spec.ts:27:3 › UI - Catalog and product page › opening a product shows its detail page @smoke @ui @catalog 
+    [ui-chromium] › tests\ui\catalog.ui.spec.ts:45:3 › UI - Catalog and product page › adding a product updates the cart badge @smoke @ui @cart 
+    [ui-chromium] › tests\ui\catalog.ui.spec.ts:27:3 › UI - Catalog and product page › opening a product shows its detail page @smoke @ui @catalog 
+    [ui-chromium] › tests\ui\catalog.ui.spec.ts:45:3 › UI - Catalog and product page › adding a product updates the cart badge @smoke @ui @cart 
+    [ui-chromium] › tests\ui\catalog.ui.spec.ts:27:3 › UI - Catalog and product page › opening a product shows its detail page @smoke @ui @catalog 
+    [ui-chromium] › tests\ui\catalog.ui.spec.ts:45:3 › UI - Catalog and product page › adding a product updates the cart badge @smoke @ui @cart 
+  57 passed (2.1m)

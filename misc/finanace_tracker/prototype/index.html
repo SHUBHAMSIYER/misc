@@ -1,0 +1,1213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Family Finance – Prototype</title>
+<style>
+*{box-sizing:border-box}
+:root{--p:#4f46e5;--p2:#eef2ff;--bg:#f4f5fb;--txt:#111827;--mut:#6b7280;--line:#e5e7eb;
+  --ok:#047857;--okbg:#d1fae5;--warn:#b45309;--warnbg:#fef3c7;--bad:#b91c1c;--badbg:#fee2e2;--info:#1d4ed8;--infobg:#dbeafe}
+html,body{margin:0;height:100%;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--txt);background:#dfe3ee}
+body{display:flex;align-items:center;justify-content:center}
+.device{position:relative;width:100%;height:100%;background:var(--bg);overflow:hidden;display:flex;flex-direction:column}
+@media(min-width:600px){.device{width:400px;height:min(860px,96vh);border-radius:34px;box-shadow:0 30px 60px rgba(0,0,0,.25),0 0 0 10px #111}}
+#app{flex:1;display:flex;flex-direction:column;min-height:0}
+header.top{display:flex;align-items:center;gap:10px;padding:18px 16px 8px}
+header.top h1{font-size:20px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.content{flex:1;overflow-y:auto;padding:4px 16px 96px}
+nav.bottom{display:flex;border-top:1px solid var(--line);background:#fff;padding:6px 0 10px}
+nav.bottom button{flex:1;border:0;background:none;font:inherit;font-size:11px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px;cursor:pointer}
+nav.bottom button .i{font-size:20px}
+nav.bottom button.on{color:var(--p);font-weight:700}
+.fab{position:absolute;right:18px;bottom:84px;width:58px;height:58px;border-radius:50%;border:0;background:var(--p);color:#fff;font-size:30px;line-height:1;box-shadow:0 8px 20px rgba(79,70,229,.45);cursor:pointer;z-index:5}
+.icon-btn{border:0;background:#fff;min-width:36px;height:36px;border-radius:18px;font-size:17px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.1);padding:0 10px;font-family:inherit}
+.hidden{display:none!important}
+.muted{color:var(--mut)}.small{font-size:12px}.center{text-align:center}
+.section-title{font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin:18px 2px 4px}
+.hint{font-size:12px;color:var(--mut);margin:6px 2px}
+.empty{text-align:center;color:var(--mut);padding:30px 10px}
+.btn{border:0;border-radius:12px;padding:12px 16px;font:inherit;font-weight:600;cursor:pointer;background:#e5e7eb;color:var(--txt)}
+.btn.primary{background:var(--p);color:#fff}
+.btn.outline{background:#fff;border:1.5px dashed #c7cbe0;color:var(--p)}
+.btn.light{background:var(--p2);color:var(--p)}
+.btn.danger{background:var(--badbg);color:var(--bad)}
+.btn.google{background:#fff;border:1px solid var(--line)}
+.btn.block{width:100%;display:block;margin:8px 0}
+.btn.small{padding:7px 12px;font-size:13px;border-radius:10px}
+.g{font-weight:800;color:#4285f4;margin-right:6px}
+.tile{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:14px;margin:10px 0;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.tile-ic{width:44px;height:44px;border-radius:12px;background:var(--p2);display:grid;place-items:center;font-size:22px;flex:none}
+.tile-main{flex:1;min-width:0}.tile-title{font-weight:600}.tile-sub{font-size:12px;color:var(--mut);margin-top:2px}
+.tile-amt{font-weight:700;text-align:right;white-space:nowrap}.tile-amt small{display:block;font-weight:400;font-size:11px;color:var(--mut)}
+.badge{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.badge.ok{background:var(--okbg);color:var(--ok)}.badge.warn{background:var(--warnbg);color:var(--warn)}
+.badge.bad{background:var(--badbg);color:var(--bad)}.badge.info{background:var(--infobg);color:var(--info)}
+.badge.muted{background:#f3f4f6;color:var(--mut)}
+.chip{font-size:11px;background:#f3f4f6;padding:2px 8px;border-radius:999px;color:#374151;white-space:nowrap}
+.tag{font-size:10px;background:var(--warnbg);color:var(--warn);padding:1px 6px;border-radius:6px;vertical-align:middle;font-weight:600}
+.av{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;color:#fff;font-size:13px;font-weight:700;flex:none}
+.avs{display:flex;padding-left:6px}.avs .av{width:24px;height:24px;font-size:11px;margin-left:-6px;border:2px solid #fff}
+.summary{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;border-radius:18px;padding:14px 16px;margin:6px 0 10px}
+.summary .lbl{opacity:.85;font-size:13px}.summary .big{font-size:30px;font-weight:800;margin:2px 0 8px}
+.month-sw{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;font-weight:600}
+.month-sw button{background:rgba(255,255,255,.2);border:0;color:#fff;border-radius:8px;width:30px;height:30px;cursor:pointer;font-size:16px}
+.bar{display:flex;align-items:center;gap:8px;font-size:12px;margin:5px 0}
+.bar .bn{width:118px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .bt{flex:1;height:6px;background:rgba(255,255,255,.25);border-radius:4px;overflow:hidden}
+.bar .bt i{display:block;height:100%;background:#fff;border-radius:4px}
+.bar .bv{width:74px;text-align:right}
+.chips-row{display:flex;gap:6px;overflow-x:auto;padding:4px 0 6px}
+.fchip{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:12px;cursor:pointer}
+.fchip.on{background:var(--txt);color:#fff;border-color:var(--txt)}
+.day-h{font-size:12px;font-weight:700;color:var(--mut);margin:14px 2px 4px;text-transform:uppercase}
+.exp{display:flex;gap:12px;background:#fff;padding:12px;border-radius:14px;margin:8px 0;cursor:pointer}
+.exp-ic{width:40px;height:40px;border-radius:12px;background:#f3f4f6;display:grid;place-items:center;font-size:20px;flex:none}
+.exp-main{flex:1;min-width:0}.exp-title{font-weight:600;font-size:15px}
+.exp-sub{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.exp-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
+.exp-amt{font-weight:700;white-space:nowrap}.exp-amt.refund{color:var(--ok)}
+.banner{display:flex;gap:10px;align-items:center;background:#fff;border-left:4px solid var(--warn);border-radius:12px;padding:10px 12px;margin:8px 0;cursor:pointer;font-size:13px}
+.banner.bad{border-color:var(--bad)}.banner b{display:block}
+.lump{background:#fff;border:1px dashed #c7cbe0;border-radius:14px;padding:10px 12px;margin:8px 0;font-size:13px;display:flex;align-items:center;gap:10px}
+.ccard{position:relative;border-radius:18px;padding:16px;color:#fff;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 55%,#000));margin:12px 0;cursor:pointer;box-shadow:0 8px 18px rgba(0,0,0,.15)}
+.ccard.static{cursor:default}
+.ccard-top{display:flex;justify-content:space-between;font-size:16px;gap:8px}
+.ccard-owner{font-size:11px;opacity:.85;margin-top:3px}
+.ccard-row{display:flex;justify-content:space-between;margin-top:22px;gap:10px}
+.ccard-row>div:last-child{text-align:right}
+.ccard-row small{display:block;font-size:11px;opacity:.85}.ccard-row b{font-size:20px;display:block;margin:2px 0}
+.box{background:#fff;border-radius:16px;padding:14px;margin:10px 0}
+.progress{height:8px;background:#e5e7eb;border-radius:6px;overflow:hidden;margin-top:6px}.progress i{display:block;height:100%;background:var(--p)}
+.stmt-h{display:flex;justify-content:space-between;align-items:center;gap:8px}.stmt-h b{font-size:15px}
+.stmt-meta{font-size:12px;color:var(--mut);margin-top:4px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
+.grid4 div{background:#f9fafb;border-radius:10px;padding:7px}
+.grid4 small{display:block;font-size:10px;color:var(--mut);text-transform:uppercase}.grid4 b{font-size:13px}
+.gap{background:var(--warnbg);color:#78350f;border-radius:10px;padding:8px 10px;font-size:12px;margin:8px 0}
+.gap.neg{background:var(--infobg);color:#1e3a8a}
+.gap a{color:inherit;font-weight:700}
+.row-btns{display:flex;gap:6px;flex-wrap:wrap}
+.list-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f1f2f6;font-size:14px}
+.list-row:last-child{border-bottom:0}.list-row .grow{flex:1;min-width:0}
+.meta{font-size:12px;color:var(--mut)}
+.info-box{background:var(--p2);color:#3730a3;border-radius:10px;padding:8px 10px;font-size:12px;margin:10px 0}
+.field{display:block;margin:12px 0}
+.field>span{display:block;font-size:12px;font-weight:600;color:var(--mut);margin-bottom:6px;text-transform:uppercase;letter-spacing:.03em}
+.field>span em{text-transform:none;font-weight:400}
+input,select,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--p2);border-color:var(--p)}
+input:disabled,select:disabled,textarea:disabled{background:#f9fafb;color:#374151}
+.amount-wrap{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:#fff}
+.amount-wrap span{font-size:24px;color:var(--mut)}
+.amount-wrap input{border:0;font-size:28px;font-weight:700;padding:10px 8px;outline:none!important;background:transparent}
+.check,.radio{display:flex;gap:8px;align-items:center;font-size:14px;margin:10px 0}
+.check input,.radio input{width:auto}
+.inline{display:flex;gap:8px;align-items:center}.inline input,.inline select{flex:1}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.seg-btn{border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 4px;font-size:20px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;font-family:inherit}
+.seg-btn small{font-size:11px;color:var(--mut)}
+.seg-btn.on{border-color:var(--p);background:var(--p2)}.seg-btn.on small{color:var(--p);font-weight:700}
+.combo{position:relative}
+.combo-list{position:absolute;left:0;right:0;top:calc(100% + 4px);max-height:250px;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.14);z-index:3}
+.combo-group{font-size:11px;font-weight:700;color:var(--mut);padding:8px 12px 4px;text-transform:uppercase}
+.combo-item{padding:9px 12px;cursor:pointer;font-size:14px}.combo-item:hover{background:var(--p2)}
+.combo-item.add{color:var(--p);font-weight:600;border-top:1px solid var(--line)}
+.combo-empty{padding:10px 12px;color:var(--mut);font-size:13px}
+.swatches{display:flex;gap:8px}.sw{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.sw.on{box-shadow:0 0 0 2px #111}
+.name-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.login{flex:1;overflow:auto;padding:36px 24px}
+.logo{width:64px;height:64px;border-radius:18px;background:var(--p);color:#fff;display:grid;place-items:center;font-size:32px;font-weight:800;margin:10px auto}
+.login h1{text-align:center;margin:8px 0 2px}
+.login a{color:var(--p);font-weight:600;text-decoration:none}
+.demo{margin-top:22px;text-align:center}
+.chip-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px 4px 4px;margin:4px;cursor:pointer;font:inherit}
+#sheet-root .overlay{position:absolute;inset:0;background:rgba(17,24,39,.45);z-index:20;opacity:0;transition:opacity .2s}
+#sheet-root .sheet{position:absolute;left:0;right:0;bottom:0;max-height:90%;overflow-y:auto;background:#fff;border-radius:22px 22px 0 0;padding:16px 18px 22px;z-index:21;transform:translateY(100%);transition:transform .25s ease}
+#sheet-root.open .overlay{opacity:1}#sheet-root.open .sheet{transform:none}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.sheet-head h2{margin:0;font-size:19px}
+.sheet-sub{font-size:13px;color:var(--mut);margin:2px 0 6px}
+.sheet-actions{display:flex;gap:10px;margin-top:16px}.sheet-actions .btn{flex:1}
+#toast{position:absolute;left:50%;bottom:92px;transform:translateX(-50%) translateY(20px);background:#111827;color:#fff;padding:10px 14px;border-radius:12px;font-size:13px;display:flex;gap:12px;align-items:center;opacity:0;pointer-events:none;transition:.2s;z-index:40;max-width:90%}
+#toast.show{opacity:1;transform:translateX(-50%);pointer-events:auto}
+#toast button{background:none;border:0;color:#a5b4fc;font-weight:700;cursor:pointer;font:inherit}
+</style>
+</head>
+<body>
+<div class="device">
+  <div id="app"></div>
+  <div id="sheet-root"></div>
+  <div id="toast"></div>
+</div>
+
+<script>
+'use strict';
+
+/* ---------- constants ---------- */
+const STORE_KEY = 'family-finance-prototype-v1';
+
+const DEFAULT_CATEGORIES = [
+  {id:'food', name:'Food & Dining', icon:'🍽️', group:'Daily'},
+  {id:'groceries', name:'Groceries', icon:'🛒', group:'Daily'},
+  {id:'fuel', name:'Fuel', icon:'⛽', group:'Daily'},
+  {id:'transport', name:'Transport (Cab/Auto/Metro)', icon:'🚕', group:'Daily'},
+  {id:'mobile', name:'Mobile & Internet', icon:'📱', group:'Daily'},
+  {id:'personal_care', name:'Personal Care', icon:'💇', group:'Daily'},
+  {id:'rent', name:'Rent', icon:'🏠', group:'Home'},
+  {id:'electricity', name:'Electricity', icon:'💡', group:'Home'},
+  {id:'water', name:'Water', icon:'🚰', group:'Home'},
+  {id:'gas', name:'Gas / LPG', icon:'🔥', group:'Home'},
+  {id:'household', name:'Household Supplies', icon:'🧴', group:'Home'},
+  {id:'maintenance', name:'Maintenance & Repairs', icon:'🔧', group:'Home'},
+  {id:'maid', name:'Maid / Help', icon:'🧹', group:'Home'},
+  {id:'shopping', name:'Shopping', icon:'🛍️', group:'Lifestyle'},
+  {id:'clothing', name:'Clothing', icon:'👕', group:'Lifestyle'},
+  {id:'entertainment', name:'Entertainment', icon:'🎬', group:'Lifestyle'},
+  {id:'subscriptions', name:'Subscriptions (OTT)', icon:'📺', group:'Lifestyle'},
+  {id:'travel', name:'Travel', icon:'✈️', group:'Lifestyle'},
+  {id:'gifts', name:'Gifts', icon:'🎁', group:'Lifestyle'},
+  {id:'medical', name:'Medical', icon:'🩺', group:'Health & Family'},
+  {id:'pharmacy', name:'Pharmacy', icon:'💊', group:'Health & Family'},
+  {id:'insurance', name:'Insurance', icon:'🛡️', group:'Health & Family'},
+  {id:'education', name:'Education', icon:'📚', group:'Health & Family'},
+  {id:'kids', name:'Kids', icon:'🧸', group:'Health & Family'},
+  {id:'pets', name:'Pets', icon:'🐾', group:'Health & Family'},
+  {id:'emi', name:'EMI / Loan', icon:'🏦', group:'Money'},
+  {id:'donations', name:'Donations', icon:'🙏', group:'Money'},
+  {id:'fees', name:'Fees & Charges', icon:'🧾', group:'Money'},
+  {id:'misc', name:'Miscellaneous / Untracked', icon:'📦', group:'Other'},
+  {id:'other', name:'Other', icon:'❓', group:'Other'},
+];
+
+const MODES = [
+  {id:'cash', label:'Cash', icon:'💵'},
+  {id:'upi', label:'UPI', icon:'📲'},
+  {id:'debit', label:'Debit', icon:'🏧'},
+  {id:'credit', label:'Credit', icon:'💳'},
+];
+
+const CARD_COLORS = ['#1e3a8a','#7c3aed','#0f766e','#b91c1c','#c2410c','#334155'];
+const AVATAR_COLORS = ['#4f46e5','#db2777','#059669','#d97706','#0891b2','#7c3aed','#dc2626'];
+const OPEN_BILL = ['generated','partial','overdue'];
+
+/* ---------- helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const uid = p => p + '-' + Math.random().toString(36).slice(2, 9);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2, '0');
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const parseD = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+const daysInMonth = (y, m) => new Date(y, m + 1, 0).getDate();
+const today = () => { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); };
+const daysBetween = (a, b) => Math.round((b - a) / 864e5);
+const asDate = d => typeof d === 'string' ? parseD(d) : d;
+const fmtDate = d => asDate(d).toLocaleDateString('en-IN', {day:'numeric', month:'short'});
+const fmtDateY = d => asDate(d).toLocaleDateString('en-IN', {day:'numeric', month:'short', year:'numeric'});
+const monthYear = d => asDate(d).toLocaleDateString('en-IN', {month:'long', year:'numeric'});
+const inr = p => { const v = p / 100; return '₹' + v.toLocaleString('en-IN', {minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2}); };
+const toPaise = s => Math.round(parseFloat(s) * 100);
+const ordinal = n => { const s = ['th','st','nd','rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
+const curMonth = () => iso(today()).slice(0, 7);
+const shiftMonth = (ym, d) => { const [y, m] = ym.split('-').map(Number); const dt = new Date(y, m - 1 + d, 1); return `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}`; };
+const colorFor = id => AVATAR_COLORS[[...id].reduce((a, c) => a + c.charCodeAt(0), 0) % AVATAR_COLORS.length];
+const avatar = u => u ? `<span class="av" style="background:${colorFor(u.id)}">${esc(u.name[0].toUpperCase())}</span>` : '';
+
+/* ---------- state ---------- */
+let S;
+const ui = {screen:'home', spaceId:null, cardId:null, month:curMonth(), filter:'all', signup:false};
+let sheetCtx = null;
+const stmtCache = new Map();
+
+function save() { stmtCache.clear(); localStorage.setItem(STORE_KEY, JSON.stringify(S)); }
+function load() {
+  try { S = JSON.parse(localStorage.getItem(STORE_KEY)); } catch { S = null; }
+  if (!S || !S.users) { seed(); save(); }
+}
+
+const me = () => S.users.find(u => u.id === S.currentUserId);
+const userById = id => S.users.find(u => u.id === id);
+const spaceById = id => S.spaces.find(s => s.id === id);
+const cardById = id => S.cards.find(c => c.id === id);
+const membersOf = spId => S.members.filter(m => m.spaceId === spId);
+const roleIn = (spId, userId = S.currentUserId) => (S.members.find(m => m.spaceId === spId && m.userId === userId) || {}).role || null;
+const liveExpenses = () => S.expenses.filter(e => !e.deletedAt);
+const signed = e => e.isRefund ? -e.amountPaise : e.amountPaise;
+const catById = id => DEFAULT_CATEGORIES.find(c => c.id === id) || S.categories.find(c => c.id === id) || {id, name:'Unknown', icon:'❔'};
+const modeById = id => MODES.find(m => m.id === id) || MODES[0];
+
+function createUser(name, email) {
+  const u = {id: uid('u'), name, email: email.toLowerCase(), trackingMode:'all', threshold:500};
+  S.users.push(u);
+  const sp = {id: 'p-' + u.id, name:'Personal', type:'personal', ownerId: u.id};
+  S.spaces.push(sp);
+  S.members.push({spaceId: sp.id, userId: u.id, role:'owner'});
+  return u;
+}
+
+function canViewSpace(sp) {
+  if (roleIn(sp.id)) return true;
+  return sp.type === 'personal' && S.personalViewers.some(v => v.ownerUserId === sp.ownerId && v.viewerUserId === S.currentUserId);
+}
+function canEditExpense(e) {
+  const r = roleIn(e.spaceId);
+  if (!r) return false;
+  return e.createdBy === S.currentUserId || r === 'owner' || r === 'admin';
+}
+function spaceName(sp) {
+  if (sp.type === 'personal') return sp.ownerId === S.currentUserId ? 'Personal' : `${userById(sp.ownerId).name}'s Personal`;
+  return sp.name;
+}
+function visibleSpaces() {
+  const mine = S.spaces.filter(s => s.type === 'personal' && s.ownerId === S.currentUserId);
+  const shared = S.spaces.filter(s => s.type === 'shared' && roleIn(s.id));
+  const others = S.spaces.filter(s => s.type === 'personal' && s.ownerId !== S.currentUserId && canViewSpace(s));
+  return [...mine, ...shared, ...others];
+}
+function memberSpaces() { return visibleSpaces().filter(s => roleIn(s.id)); }
+function accessibleCards(userId) {
+  return S.cards.filter(c => c.isActive && (c.ownerUserId === userId || S.cardAccess.some(a => a.cardId === c.id && a.userId === userId)));
+}
+function myCards() {
+  return S.cards.filter(c => c.ownerUserId === S.currentUserId || S.cardAccess.some(a => a.cardId === c.id && a.userId === S.currentUserId));
+}
+function peopleIShareWith() {
+  const ids = new Set();
+  S.members.filter(m => m.userId === S.currentUserId).forEach(m => {
+    const sp = spaceById(m.spaceId);
+    if (sp && sp.type === 'shared') membersOf(sp.id).forEach(x => { if (x.userId !== S.currentUserId) ids.add(x.userId); });
+  });
+  return [...ids].map(userById).filter(Boolean);
+}
+function monthTotal(spId, ym) {
+  return liveExpenses().filter(e => e.spaceId === spId && e.date.slice(0, 7) === ym).reduce((a, e) => a + signed(e), 0);
+}
+
+/* ---------- credit card billing logic ---------- */
+function statementDayIn(y, m, day) {
+  const first = new Date(y, m, 1);
+  return new Date(first.getFullYear(), first.getMonth(), Math.min(day, daysInMonth(first.getFullYear(), first.getMonth())));
+}
+function statementDateFor(card, dateIso) {
+  const d = parseD(dateIso);
+  let s = statementDayIn(d.getFullYear(), d.getMonth(), card.statementDay);
+  if (d > s) s = statementDayIn(d.getFullYear(), d.getMonth() + 1, card.statementDay);
+  return s;
+}
+function cycleStartFor(card, stmt) {
+  return addDays(statementDayIn(stmt.getFullYear(), stmt.getMonth() - 1, card.statementDay), 1);
+}
+function dueDateFor(card, stmt) {
+  const r = card.dueRule;
+  if (r.type === 'days_after_statement') return addDays(stmt, r.value);
+  let c = statementDayIn(stmt.getFullYear(), stmt.getMonth(), r.value);
+  if (c <= stmt) c = statementDayIn(stmt.getFullYear(), stmt.getMonth() + 1, r.value);
+  return c;
+}
+function buildStatement(card, stmtIso) {
+  const key = card.id + '|' + stmtIso;
+  if (stmtCache.has(key)) return stmtCache.get(key);
+  const stmtDate = parseD(stmtIso);
+  const exps = liveExpenses().filter(e => e.paymentMode === 'credit' && e.cardId === card.id && iso(statementDateFor(card, e.date)) === stmtIso);
+  const computed = exps.reduce((a, e) => a + signed(e), 0);
+  const meta = S.statementMeta[key] || {};
+  const pays = S.payments.filter(p => p.stmtKey === key);
+  const paid = pays.reduce((a, p) => a + p.amountPaise, 0);
+  const bill = meta.actualPaise ?? computed;
+  const dueDate = dueDateFor(card, stmtDate);
+  const t = today();
+  let status;
+  if (t < stmtDate) status = 'upcoming';
+  else if (bill <= 0 || paid >= bill) status = 'paid';
+  else if (t > dueDate) status = 'overdue';
+  else if (paid > 0) status = 'partial';
+  else status = 'generated';
+  const st = {
+    key, card, stmtIso, stmtDate, dueDate, cycleStart: cycleStartFor(card, stmtDate),
+    exps, computed, actual: meta.actualPaise ?? null, minDue: meta.minDuePaise ?? null, gapIgnored: !!meta.gapIgnored,
+    pays, paid, bill, remaining: Math.max(bill - paid, 0), status,
+    untracked: meta.actualPaise != null ? meta.actualPaise - computed : 0,
+  };
+  stmtCache.set(key, st);
+  return st;
+}
+function currentStatement(card) { return buildStatement(card, iso(statementDateFor(card, iso(today())))); }
+function statementsFor(card) {
+  const set = new Set();
+  liveExpenses().forEach(e => { if (e.paymentMode === 'credit' && e.cardId === card.id) set.add(iso(statementDateFor(card, e.date))); });
+  set.add(iso(statementDateFor(card, iso(today()))));
+  S.payments.filter(p => p.cardId === card.id).forEach(p => set.add(p.stmtKey.split('|')[1]));
+  Object.keys(S.statementMeta).filter(k => k.startsWith(card.id + '|')).forEach(k => set.add(k.split('|')[1]));
+  return [...set].sort().reverse().map(s => buildStatement(card, s));
+}
+function statementByKey(key) { const [cid, s] = key.split('|'); return buildStatement(cardById(cid), s); }
+function statementBadge(s) {
+  switch (s.status) {
+    case 'upcoming': return {cls:'info', label:'Open · closes ' + fmtDate(s.stmtDate)};
+    case 'paid': return {cls:'ok', label:'Paid'};
+    case 'overdue': return {cls:'bad', label:'Overdue'};
+    case 'partial': return {cls:'warn', label:'Part paid · due ' + fmtDate(s.dueDate)};
+    default: return {cls:'warn', label:'Billed · due ' + fmtDate(s.dueDate)};
+  }
+}
+function expenseStatus(e) {
+  if (e.paymentMode !== 'credit') return {cls:'ok', label:'Paid'};
+  const card = cardById(e.cardId);
+  if (!card) return {cls:'muted', label:'Card removed'};
+  const s = buildStatement(card, iso(statementDateFor(card, e.date)));
+  if (s.status === 'upcoming') return {cls:'info', label:'Unbilled'};
+  return statementBadge(s);
+}
+function dueBills() {
+  const out = [];
+  S.cards.filter(c => c.ownerUserId === S.currentUserId && c.isActive)
+    .forEach(c => statementsFor(c).forEach(s => { if (OPEN_BILL.includes(s.status)) out.push(s); }));
+  return out.sort((a, b) => a.dueDate - b.dueDate);
+}
+function dueRuleText(c) {
+  return c.dueRule.type === 'days_after_statement' ? `due ${c.dueRule.value} days after` : `due on the ${ordinal(c.dueRule.value)}`;
+}
+
+/* ---------- demo data ---------- */
+function seed() {
+  S = {users:[], currentUserId:null, spaces:[], members:[], personalViewers:[], categories:[], cards:[], cardAccess:[],
+       expenses:[], payments:[], statementMeta:{}, prefs:{}};
+  const people = [['u1','Ravi','ravi@demo.com','all'], ['u2','Priya','priya@demo.com','all'], ['u3','Mom','mom@demo.com','large']];
+  people.forEach(([id, name, email, mode]) => {
+    S.users.push({id, name, email, trackingMode: mode, threshold: 500});
+    S.spaces.push({id:'p-' + id, name:'Personal', type:'personal', ownerId:id});
+    S.members.push({spaceId:'p-' + id, userId:id, role:'owner'});
+  });
+  S.spaces.push({id:'s-family', name:'Family', type:'shared', ownerId:'u1', inviteCode:'JOIN-FAM7'});
+  S.members.push({spaceId:'s-family', userId:'u1', role:'owner'}, {spaceId:'s-family', userId:'u2', role:'admin'}, {spaceId:'s-family', userId:'u3', role:'member'});
+  S.personalViewers.push({ownerUserId:'u1', viewerUserId:'u2'}, {ownerUserId:'u2', viewerUserId:'u1'});
+  S.cards.push(
+    {id:'c1', ownerUserId:'u1', name:'HDFC Millennia', last4:'4821', limitPaise:15000000, statementDay:15, dueRule:{type:'days_after_statement', value:20}, reminderDaysBefore:3, color:'#1e3a8a', isActive:true},
+    {id:'c2', ownerUserId:'u1', name:'SBI SimplyCLICK', last4:'1190', limitPaise:10000000, statementDay:3, dueRule:{type:'fixed_day', value:23}, reminderDaysBefore:3, color:'#7c3aed', isActive:true},
+    {id:'c3', ownerUserId:'u2', name:'ICICI Amazon Pay', last4:'7302', limitPaise:20000000, statementDay:28, dueRule:{type:'days_after_statement', value:18}, reminderDaysBefore:3, color:'#c2410c', isActive:true},
+  );
+  S.cardAccess.push({cardId:'c1', userId:'u2'});
+
+  let r = 20261031;
+  const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647;
+  const pick = a => a[Math.floor(rnd() * a.length)];
+  const T = {
+    'p-u1': [['food',200,900,['Lunch with team','Swiggy','Zomato','Chai & snacks']], ['fuel',1500,3000,['Petrol - Indian Oil','Petrol - HP']],
+             ['transport',120,500,['Uber','Rapido','Metro recharge']], ['entertainment',300,1200,['Movie - PVR','Cricket match']],
+             ['shopping',800,4000,['Amazon','Decathlon','Headphones']], ['personal_care',200,700,['Haircut']]],
+    's-family': [['groceries',600,4500,['BigBasket','DMart','Vegetables','Milk & dairy']], ['food',500,2500,['Family dinner','Pizza night']],
+                 ['medical',300,2500,['Doctor visit','Lab tests']], ['pharmacy',150,1200,['Apollo Pharmacy','Medicines']],
+                 ['kids',200,2000,['School supplies','Toys']], ['household',200,1500,['Cleaning supplies','Kitchen items']]],
+    'p-u2': [['clothing',800,3500,['Myntra','Kurta']], ['personal_care',300,1500,['Salon','Nykaa']], ['food',150,700,['Coffee','Lunch']],
+             ['gifts',500,2500,['Birthday gift']], ['shopping',400,3000,['Amazon','Home decor']]],
+    'p-u3': [['medical',500,2500,['Check-up']], ['donations',101,1100,['Temple']], ['groceries',500,1500,['Fruits & dry fruits']]],
+  };
+  const t = today();
+  const add = (spaceId, categoryId, rupees, mode, cardId, paidBy, comment, date, extra = {}) => S.expenses.push({
+    id: uid('e'), spaceId, categoryId, amountPaise: rupees * 100, paymentMode: mode, cardId: mode === 'credit' ? cardId : null,
+    paidBy, createdBy: paidBy, comment, date, isRefund:false, isAdjustment:false, createdAt: date + 'T12:00:00', updatedAt: null, deletedAt: null, ...extra,
+  });
+  for (let off = 75; off >= 0; off--) {
+    const day = addDays(t, -off), d = iso(day);
+    const n = rnd() < 0.2 ? 0 : (rnd() < 0.55 ? 1 : 2);
+    for (let i = 0; i < n; i++) {
+      const x = rnd();
+      const sp = x < 0.42 ? 's-family' : x < 0.72 ? 'p-u1' : x < 0.92 ? 'p-u2' : 'p-u3';
+      const [cat, min, max, notes] = pick(T[sp]);
+      const payer = sp === 's-family' ? (rnd() < 0.5 ? 'u1' : rnd() < 0.85 ? 'u2' : 'u3') : spaceById(sp).ownerId;
+      const m = rnd();
+      let mode = m < 0.4 ? 'credit' : m < 0.75 ? 'upi' : m < 0.9 ? 'cash' : 'debit';
+      const cards = accessibleCards(payer);
+      if (mode === 'credit' && !cards.length) mode = 'upi';
+      const rupees = Math.round((min + rnd() * (max - min)) / 10) * 10;
+      add(sp, cat, rupees, mode, mode === 'credit' ? pick(cards).id : null, payer, rnd() < 0.8 ? pick(notes) : '', d);
+    }
+    const dom = day.getDate();
+    if (dom === 1) add('s-family', 'rent', 25000, 'upi', null, 'u1', 'House rent', d);
+    if (dom === 5) add('s-family', 'maid', 4000, 'cash', null, 'u2', 'Maid salary', d);
+    if (dom === 10) add('s-family', 'electricity', 1800 + Math.round(rnd() * 140) * 10, 'credit', 'c1', 'u1', 'BESCOM bill', d);
+    if (dom === 12) add('p-u1', 'mobile', 799, 'credit', 'c2', 'u1', 'Airtel postpaid', d);
+    if (dom === 18) add('p-u2', 'subscriptions', 649, 'credit', 'c3', 'u2', 'Netflix', d);
+    if (dom === 20) add('s-family', 'gas', 1100, 'upi', null, 'u2', 'LPG cylinder', d);
+  }
+  add('p-u1', 'shopping', 1299, 'credit', 'c1', 'u1', 'Amazon return', iso(t), {isRefund:true});
+
+  stmtCache.clear();
+  S.cards.forEach(card => statementsFor(card).forEach(s => {
+    if (s.status === 'upcoming' || s.computed <= 0 || s.dueDate >= t) return;
+    S.payments.push({id: uid('pay'), cardId: card.id, stmtKey: s.key, amountPaise: s.computed, date: iso(addDays(s.dueDate, -2)), type:'full', note:'Paid from savings account'});
+  }));
+  stmtCache.clear();
+  const c1Open = statementsFor(cardById('c1')).find(s => OPEN_BILL.includes(s.status));
+  if (c1Open) {
+    const actual = c1Open.computed + 320000;
+    S.statementMeta[c1Open.key] = {actualPaise: actual, minDuePaise: Math.round(actual * 0.05 / 100) * 100};
+  }
+  stmtCache.clear();
+  const c2Open = statementsFor(cardById('c2')).find(s => s.status === 'generated');
+  if (c2Open) S.payments.push({id: uid('pay'), cardId:'c2', stmtKey: c2Open.key, amountPaise: Math.round(c2Open.computed * 0.4 / 10000) * 10000, date: iso(t), type:'partial', note:''});
+  stmtCache.clear();
+}
+
+/* ---------- screens ---------- */
+function header(title, {back, right} = {}) {
+  return `<header class="top">${back ? `<button class="icon-btn" data-action="${back}">‹</button>` : ''}<h1>${esc(title)}</h1>${right || ''}</header>`;
+}
+
+function navBar() {
+  const tab = ['home', 'space'].includes(ui.screen) ? 'home' : ['cards', 'card'].includes(ui.screen) ? 'cards' : 'settings';
+  const b = (id, icon, label) => `<button class="${tab === id ? 'on' : ''}" data-action="nav" data-to="${id}"><span class="i">${icon}</span>${label}</button>`;
+  return `<nav class="bottom">${b('home', '🏠', 'Spaces')}${b('cards', '💳', 'Cards')}${b('settings', '⚙️', 'Settings')}</nav>`;
+}
+
+function screenLogin() {
+  return `<div class="login">
+    <div class="logo">₹</div>
+    <h1>Family Finance</h1>
+    <p class="muted center">Track personal and family expenses together.</p>
+    ${ui.signup ? `<div class="field"><span>Your name</span><input id="l-name" placeholder="e.g. Ravi"></div>` : ''}
+    <div class="field"><span>Email</span><input id="l-email" type="email" placeholder="you@example.com"></div>
+    <div class="field"><span>Password</span><input id="l-pass" type="password" placeholder="••••••"></div>
+    <button class="btn primary block" data-action="login-submit">${ui.signup ? 'Create account' : 'Log in'}</button>
+    <button class="btn google block" data-action="login-google"><span class="g">G</span>Continue with Google</button>
+    <p class="center"><a href="#" data-action="toggle-signup">${ui.signup ? 'Have an account? Log in' : 'New here? Create an account'}</a></p>
+    <div class="demo">
+      <div class="muted small">Demo accounts (tap to log in):</div>
+      ${S.users.slice(0, 3).map(u => `<button class="chip-btn" data-action="login-demo" data-uid="${u.id}">${avatar(u)}${esc(u.name)}</button>`).join('')}
+    </div>
+    <p class="muted small center" style="margin-top:18px">Prototype: data is stored only in this browser and passwords aren't checked.</p>
+  </div>`;
+}
+
+function screenHome() {
+  const u = me();
+  const bills = dueBills();
+  const t = today();
+  const banners = bills.slice(0, 3).map(s => {
+    const days = daysBetween(t, s.dueDate);
+    const when = s.status === 'overdue' ? `overdue by ${-days} day${-days === 1 ? '' : 's'}` : days === 0 ? 'due today' : `due in ${days} day${days === 1 ? '' : 's'}`;
+    return `<div class="banner ${s.status === 'overdue' ? 'bad' : ''}" data-action="open-card" data-id="${s.card.id}">
+      <span style="font-size:22px">${s.status === 'overdue' ? '⚠️' : '⏰'}</span>
+      <div><b>${esc(s.card.name)}: ${inr(s.remaining)} ${when}</b><span class="muted">Due ${fmtDateY(s.dueDate)} · tap to mark as paid</span></div></div>`;
+  }).join('');
+  const tiles = visibleSpaces().map(sp => {
+    const mine = sp.type === 'personal' && sp.ownerId === S.currentUserId;
+    const viewOnly = !roleIn(sp.id);
+    const icon = sp.type === 'shared' ? '👨‍👩‍👧' : viewOnly ? '👁️' : '👤';
+    const mem = membersOf(sp.id).map(m => userById(m.userId));
+    const sub = mine ? 'Default · only you can add here'
+      : viewOnly ? 'View only · shared with you'
+      : `${mem.length} member${mem.length === 1 ? '' : 's'} · you are ${roleIn(sp.id)}`;
+    return `<div class="tile" data-action="open-space" data-id="${sp.id}">
+      <div class="tile-ic">${icon}</div>
+      <div class="tile-main"><div class="tile-title">${esc(spaceName(sp))}</div><div class="tile-sub">${sub}</div>
+        ${sp.type === 'shared' ? `<div class="avs" style="margin-top:6px">${mem.map(avatar).join('')}</div>` : ''}</div>
+      <div class="tile-amt">${inr(monthTotal(sp.id, curMonth()))}<small>this month</small></div></div>`;
+  }).join('');
+  return header('Hi, ' + u.name, {right: avatar(u)}) + `<main class="content">
+    ${banners}
+    <div class="section-title">Your spaces</div>
+    ${tiles}
+    <button class="btn outline block" data-action="new-space">＋ Create a space (Family, Joint, Trip…)</button>
+    <p class="hint">Everyone gets a Personal space by default. Create shared spaces with any name and invite family members.</p>
+  </main>`;
+}
+
+function screenSpace() {
+  const sp = spaceById(ui.spaceId);
+  if (!sp || !canViewSpace(sp)) { ui.screen = 'home'; return screenHome(); }
+  const role = roleIn(sp.id);
+  const u = me();
+  const monthExps = liveExpenses().filter(e => e.spaceId === sp.id && e.date.slice(0, 7) === ui.month);
+  const total = monthExps.reduce((a, e) => a + signed(e), 0);
+  const byCat = {};
+  monthExps.forEach(e => byCat[e.categoryId] = (byCat[e.categoryId] || 0) + signed(e));
+  const cats = Object.entries(byCat).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const maxCat = cats[0] ? cats[0][1] : 1;
+  const byMember = {};
+  if (sp.type === 'shared') monthExps.forEach(e => byMember[e.paidBy] = (byMember[e.paidBy] || 0) + signed(e));
+  const byMode = {};
+  monthExps.forEach(e => byMode[e.paymentMode] = (byMode[e.paymentMode] || 0) + signed(e));
+  const unbilled = monthExps.filter(e => e.paymentMode === 'credit' && expenseStatus(e).label !== 'Paid').reduce((a, e) => a + signed(e), 0);
+  const list = (ui.filter === 'all' ? monthExps : monthExps.filter(e => e.paymentMode === ui.filter))
+    .sort((a, b) => b.date.localeCompare(a.date) || (b.createdAt || '').localeCompare(a.createdAt || ''));
+  let lastDay = '', rows = '';
+  list.forEach(e => {
+    if (e.date !== lastDay) { lastDay = e.date; rows += `<div class="day-h">${parseD(e.date).toLocaleDateString('en-IN', {weekday:'short', day:'numeric', month:'short'})}</div>`; }
+    rows += expenseRow(e, sp);
+  });
+  const label = u.trackingMode === 'large' ? 'Tracked spending' : 'Total spending';
+  const right = sp.type === 'shared' ? `<button class="icon-btn" data-action="manage-members">👥 ${membersOf(sp.id).length}</button>`
+    : !role ? '<span class="badge muted">View only</span>' : '';
+  const lump = role && u.trackingMode === 'large' ? `<div class="lump"><span style="font-size:20px">📦</span>
+      <div style="flex:1">You track only expenses above ${inr(u.threshold * 100)}. Add one lump sum for small expenses?</div>
+      <button class="btn small light" data-action="lump-sum">Add</button></div>` : '';
+  return header(spaceName(sp), {back:'nav-home', right}) + `<main class="content">
+    <div class="summary">
+      <div class="month-sw"><button data-action="month-prev">‹</button><span>${monthYear(ui.month + '-01')}</span><button data-action="month-next">›</button></div>
+      <div class="lbl">${label}</div>
+      <div class="big">${inr(total)}</div>
+      ${cats.map(([id, v]) => `<div class="bar"><span class="bn">${catById(id).icon} ${esc(catById(id).name)}</span><span class="bt"><i style="width:${Math.round(v / maxCat * 100)}%"></i></span><span class="bv">${inr(v)}</span></div>`).join('')}
+      ${sp.type === 'shared' && Object.keys(byMember).length ? `<div class="lbl" style="margin-top:10px">Paid by: ${Object.entries(byMember).map(([id, v]) => `${esc(userById(id)?.name || '?')} ${inr(v)}`).join(' · ')}</div>` : ''}
+      ${unbilled > 0 ? `<div class="lbl" style="margin-top:4px">On credit cards, not yet paid: ${inr(unbilled)}</div>` : ''}
+    </div>
+    ${lump}
+    <div class="chips-row">
+      <button class="fchip ${ui.filter === 'all' ? 'on' : ''}" data-action="filter" data-f="all">All · ${monthExps.length}</button>
+      ${MODES.map(m => `<button class="fchip ${ui.filter === m.id ? 'on' : ''}" data-action="filter" data-f="${m.id}">${m.icon} ${m.label} ${byMode[m.id] ? inr(byMode[m.id]) : ''}</button>`).join('')}
+    </div>
+    ${rows || `<div class="empty">No expenses${ui.filter !== 'all' ? ' for this payment mode' : ''} in ${monthYear(ui.month + '-01')}.${role ? '<br>Tap ＋ to add one.' : ''}</div>`}
+  </main>${role ? '<button class="fab" data-action="add-expense" title="Add expense">＋</button>' : ''}`;
+}
+
+function expenseRow(e, sp) {
+  const c = catById(e.categoryId);
+  const st = expenseStatus(e);
+  const mode = modeById(e.paymentMode);
+  const card = e.cardId ? cardById(e.cardId) : null;
+  const who = sp.type === 'shared' ? userById(e.paidBy)?.name : '';
+  const sub = [e.comment && esc(e.comment), who && 'Paid by ' + esc(who)].filter(Boolean).join(' · ');
+  return `<div class="exp" data-action="edit-expense" data-id="${e.id}">
+    <div class="exp-ic">${c.icon}</div>
+    <div class="exp-main">
+      <div class="exp-title">${esc(c.name)} ${e.isAdjustment ? '<span class="tag">from bill</span>' : ''}${e.isRefund ? ' <span class="tag">refund</span>' : ''}</div>
+      ${sub ? `<div class="exp-sub">${sub}</div>` : ''}
+      <div class="exp-chips"><span class="chip">${mode.icon} ${card ? esc(card.name) : mode.label}</span><span class="badge ${st.cls}">${st.label}</span></div>
+    </div>
+    <div class="exp-amt ${e.isRefund ? 'refund' : ''}">${e.isRefund ? '−' : ''}${inr(e.amountPaise)}</div>
+  </div>`;
+}
+
+function cardVisual(c, clickable) {
+  const cur = currentStatement(c);
+  const open = statementsFor(c).filter(s => OPEN_BILL.includes(s.status));
+  const owner = c.ownerUserId === S.currentUserId ? '' : `${esc(userById(c.ownerUserId).name)}'s card · shared with you`;
+  const closes = daysBetween(today(), cur.stmtDate);
+  const oldest = open[open.length - 1];
+  const due = open.length ? (() => { const b = statementBadge(oldest);
+      return `<small>Bill due ${fmtDate(oldest.dueDate)}</small><b>${inr(open.reduce((a, s) => a + s.remaining, 0))}</b><span class="badge ${b.cls}">${b.label}</span>`; })()
+    : `<small>Bills</small><b>All paid ✓</b>`;
+  return `<div class="ccard ${clickable ? '' : 'static'}" style="--c:${c.color}" ${clickable ? `data-action="open-card" data-id="${c.id}"` : ''}>
+    <div class="ccard-top"><b>${esc(c.name)}</b><span>${c.last4 ? '•••• ' + esc(c.last4) : ''}</span></div>
+    ${owner ? `<div class="ccard-owner">${owner}</div>` : ''}
+    ${!c.isActive ? '<div class="ccard-owner">Archived</div>' : ''}
+    <div class="ccard-row">
+      <div><small>Current cycle</small><b>${inr(cur.computed)}</b><small>closes ${closes === 0 ? 'today' : `in ${closes} day${closes === 1 ? '' : 's'}`}</small></div>
+      <div>${due}</div>
+    </div>
+  </div>`;
+}
+
+function screenCards() {
+  const cards = myCards();
+  const active = cards.filter(c => c.isActive), archived = cards.filter(c => !c.isActive);
+  return header('Credit cards', {right:'<button class="icon-btn" data-action="add-card">＋ Add</button>'}) + `<main class="content">
+    ${active.length ? active.map(c => cardVisual(c, true)).join('') : '<div class="empty">No cards yet.<br>Add a card with just its name, statement day and due date.</div>'}
+    ${archived.length ? `<div class="section-title">Archived</div>${archived.map(c => cardVisual(c, true)).join('')}` : ''}
+    <p class="hint">Only the card name is stored, never the card number. Purchases count as spending when you swipe; paying the bill only clears the card balance.</p>
+  </main>`;
+}
+
+function screenCard() {
+  const c = cardById(ui.cardId);
+  if (!c) { ui.screen = 'cards'; return screenCards(); }
+  const isOwner = c.ownerUserId === S.currentUserId;
+  const sts = statementsFor(c);
+  const outstanding = sts.reduce((a, s) => a + s.remaining, 0);
+  const util = c.limitPaise ? Math.min(100, Math.round(outstanding / c.limitPaise * 100)) : null;
+  const blocks = sts.map(s => {
+    const b = statementBadge(s);
+    const title = s.status === 'upcoming' ? 'Current cycle' : `${monthYear(s.stmtDate)} statement`;
+    const gap = s.untracked > 0 && !s.gapIgnored
+      ? `<div class="gap">⚠️ The bank bill is <b>${inr(s.untracked)}</b> more than the purchases you tracked.${isOwner ? ' <a href="#" data-action="stmt-details" data-key="' + s.key + '">Resolve</a>' : ''}</div>`
+      : s.untracked < 0 ? `<div class="gap neg">ℹ️ The bank bill is ${inr(-s.untracked)} lower than tracked purchases. Check for refunds you haven't logged.</div>` : '';
+    const btns = isOwner ? `<div class="row-btns">
+        ${OPEN_BILL.includes(s.status) ? `<button class="btn small primary" data-action="pay-stmt" data-key="${s.key}">✓ Mark as paid</button>` : ''}
+        ${s.status === 'upcoming' && s.remaining > 0 ? `<button class="btn small light" data-action="pay-stmt" data-key="${s.key}">Pay early</button>` : ''}
+        ${s.status !== 'upcoming' ? `<button class="btn small" data-action="bill-amt" data-key="${s.key}">Bank bill amount</button>` : ''}
+        <button class="btn small" data-action="stmt-details" data-key="${s.key}">Details</button></div>`
+      : `<div class="row-btns"><button class="btn small" data-action="stmt-details" data-key="${s.key}">Details</button></div>`;
+    return `<div class="box">
+      <div class="stmt-h"><b>${title}</b><span class="badge ${b.cls}">${b.label}</span></div>
+      <div class="stmt-meta">${fmtDate(s.cycleStart)} – ${fmtDate(s.stmtDate)} · ${s.exps.length} purchase${s.exps.length === 1 ? '' : 's'} · due ${fmtDateY(s.dueDate)}</div>
+      <div class="grid4">
+        <div><small>Tracked</small><b>${inr(s.computed)}</b></div>
+        <div><small>Bank bill</small><b>${s.actual != null ? inr(s.actual) : '—'}</b></div>
+        <div><small>Paid</small><b>${inr(s.paid)}</b></div>
+        <div><small>Remaining</small><b>${inr(s.remaining)}</b></div>
+      </div>
+      ${gap}${btns}
+    </div>`;
+  }).join('');
+  return header(c.name, {back:'nav-cards', right: isOwner ? '<button class="icon-btn" data-action="edit-card">✎ Edit</button>' : ''}) + `<main class="content">
+    ${cardVisual(c, false)}
+    <div class="box">
+      <div class="stmt-h"><span class="muted small">Outstanding on card</span><b>${inr(outstanding)}</b></div>
+      ${util != null ? `<div class="progress"><i style="width:${util}%;${util > 70 ? 'background:var(--bad)' : ''}"></i></div><div class="meta" style="margin-top:4px">${util}% of ${inr(c.limitPaise)} limit used</div>` : ''}
+      <div class="meta" style="margin-top:8px">Statement on the ${ordinal(c.statementDay)} of every month · ${dueRuleText(c)} · reminder ${c.reminderDaysBefore} days before</div>
+      ${!isOwner ? `<div class="meta">Owned by ${esc(userById(c.ownerUserId).name)}. Only the owner can record bill payments.</div>` : ''}
+    </div>
+    <div class="section-title">Billing cycles</div>
+    ${blocks}
+  </main>`;
+}
+
+function screenSettings() {
+  const u = me();
+  const people = peopleIShareWith();
+  return header('Settings', {right: avatar(u)}) + `<main class="content">
+    <div class="box"><div class="list-row">${avatar(u)}<div class="grow"><b>${esc(u.name)}</b><div class="meta">${esc(u.email)}</div></div></div></div>
+    <div class="section-title">Tracking style</div>
+    <div class="box">
+      <label class="radio"><input type="radio" name="track" value="all" data-change="track" ${u.trackingMode === 'all' ? 'checked' : ''}> Track every expense</label>
+      <label class="radio"><input type="radio" name="track" value="large" data-change="track" ${u.trackingMode === 'large' ? 'checked' : ''}> Only large expenses above ₹
+        <input type="number" min="0" step="50" value="${u.threshold}" data-change="threshold" style="width:90px;padding:6px 8px"></label>
+      <div class="meta">With "large only", totals are labelled "Tracked spending" and you get a quick option to add a lump sum for small expenses.</div>
+    </div>
+    <div class="section-title">Who can view my Personal space</div>
+    <div class="box">
+      ${people.length ? people.map(p => `<label class="check">${avatar(p)}<span style="flex:1">${esc(p.name)}</span>
+        <input type="checkbox" data-change="viewer" data-uid="${p.id}" ${S.personalViewers.some(v => v.ownerUserId === u.id && v.viewerUserId === p.id) ? 'checked' : ''}></label>`).join('')
+        : '<div class="meta">Join or create a shared space to choose people here.</div>'}
+      <div class="meta">They can see your personal expenses but can't add, edit or delete them.</div>
+    </div>
+    <div class="section-title">Data</div>
+    <button class="btn block light" data-action="export-csv">⬇ Export my visible expenses (CSV)</button>
+    <button class="btn block" data-action="logout">Log out</button>
+    <button class="btn block danger" data-action="reset-demo">Reset demo data</button>
+    <p class="hint center">Prototype: all data is stored in this browser only.</p>
+  </main>`;
+}
+
+/* ---------- sheets ---------- */
+function openSheet(html) {
+  const root = $('#sheet-root');
+  root.innerHTML = `<div class="overlay" data-action="close-sheet"></div><div class="sheet">${html}</div>`;
+  requestAnimationFrame(() => root.classList.add('open'));
+}
+function closeSheet() {
+  const root = $('#sheet-root');
+  root.classList.remove('open');
+  sheetCtx = null;
+  setTimeout(() => { if (!root.classList.contains('open')) root.innerHTML = ''; }, 250);
+}
+const sheetHead = (title, sub) => `<div class="sheet-head"><h2>${title}</h2><button class="icon-btn" data-action="close-sheet">✕</button></div>${sub ? `<div class="sheet-sub">${sub}</div>` : ''}`;
+
+function cardSelectHtml(paidBy, cardId, dis) {
+  const cards = accessibleCards(paidBy);
+  const cur = cardById(cardId);
+  if (cur && !cur.isActive && !cards.includes(cur)) cards.unshift(cur);
+  if (!cards.length) return `<div class="field"><span>Card</span><div class="gap">${esc(userById(paidBy)?.name || 'This person')} has no credit cards. Add one in the Cards tab, or pick another mode.</div></div>`;
+  return `<div class="field"><span>Card</span><select id="f-card" ${dis}>${cards.map(c => `<option value="${c.id}" ${c.id === cardId ? 'selected' : ''}>${esc(c.name)}${c.last4 ? ' ••' + esc(c.last4) : ''}${c.ownerUserId !== paidBy ? ` (${esc(userById(c.ownerUserId).name)}'s)` : ''}</option>`).join('')}</select></div>`;
+}
+
+function openExpenseSheet(id, spaceId, preset = {}) {
+  const e = id ? S.expenses.find(x => x.id === id) : null;
+  const sp = spaceById(e ? e.spaceId : spaceId);
+  const isNew = !e;
+  const editable = isNew ? !!roleIn(sp.id) : canEditExpense(e);
+  const prefs = S.prefs[S.currentUserId] || {};
+  const v = e || {amountPaise: preset.amountPaise || 0, date: iso(today()), categoryId: preset.categoryId || '', paymentMode: prefs.lastMode || 'upi',
+                  cardId: prefs.lastCard || null, paidBy: S.currentUserId, comment: preset.comment || '', isRefund: false};
+  sheetCtx = {kind:'expense', id, spaceId: sp.id, mode: v.paymentMode};
+  const dis = editable ? '' : 'disabled';
+  const cat = v.categoryId ? catById(v.categoryId) : null;
+  const shared = sp.type === 'shared';
+  const status = !isNew ? expenseStatus(e) : null;
+  openSheet(`
+    ${sheetHead(isNew ? 'Add expense' : editable ? 'Edit expense' : 'Expense', esc(spaceName(sp)))}
+    <div class="field"><span>Amount</span><div class="amount-wrap"><span>₹</span><input id="f-amount" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0" value="${v.amountPaise ? v.amountPaise / 100 : ''}" ${dis}></div></div>
+    <div class="field"><span>Type of expense</span>
+      <div class="combo"><input id="f-cat" autocomplete="off" placeholder="Search: food, fuel, rent…" value="${cat ? esc(cat.name) : ''}" ${dis}>
+        <input type="hidden" id="f-catid" value="${esc(v.categoryId || '')}"><div class="combo-list hidden" id="cat-list"></div></div></div>
+    <div class="field"><span>Mode of payment</span><div class="seg">${MODES.map(m => `<button type="button" class="seg-btn ${v.paymentMode === m.id ? 'on' : ''}" data-action="pick-mode" data-mode="${m.id}" ${dis}>${m.icon}<small>${m.label}</small></button>`).join('')}</div></div>
+    <div id="card-row" class="${v.paymentMode === 'credit' ? '' : 'hidden'}">${cardSelectHtml(v.paidBy, v.cardId, dis)}</div>
+    ${shared ? `<div class="field"><span>Paid by</span><select id="f-paidby" ${dis}>${membersOf(sp.id).map(m => userById(m.userId)).map(u => `<option value="${u.id}" ${u.id === v.paidBy ? 'selected' : ''}>${esc(u.name)}${u.id === S.currentUserId ? ' (you)' : ''}</option>`).join('')}</select></div>` : ''}
+    <div class="field"><span>Date</span><input id="f-date" type="date" value="${v.date}" ${dis}></div>
+    <label class="check"><input id="f-refund" type="checkbox" ${v.isRefund ? 'checked' : ''} ${dis}> This is a refund (reduces totals)</label>
+    <div class="field"><span>Comments <em>(optional)</em></span><textarea id="f-comment" rows="2" placeholder="e.g. Dinner at Barbeque Nation" ${dis}>${esc(v.comment || '')}</textarea></div>
+    ${!isNew ? `<div class="meta">Added by ${esc(userById(e.createdBy)?.name || '?')}${e.updatedAt ? ' · edited' : ''} · Payment status: <span class="badge ${status.cls}">${status.label}</span></div>` : ''}
+    <div class="sheet-actions">${editable
+      ? `${!isNew ? '<button class="btn danger" data-action="delete-expense">Delete</button>' : ''}<button class="btn primary" data-action="save-expense">Save</button>`
+      : `<div class="info-box" style="flex:1">View only. Only the person who added it, or a space owner/admin, can edit.</div>`}</div>
+  `);
+  if (isNew) setTimeout(() => $('#f-amount')?.focus(), 260);
+}
+
+function renderCatList(q) {
+  const list = $('#cat-list');
+  if (!list || !sheetCtx) return;
+  const custom = S.categories.filter(c => c.spaceId === sheetCtx.spaceId).map(c => ({...c, group:'Your categories'}));
+  const all = [...custom, ...DEFAULT_CATEGORIES];
+  const qq = q.trim().toLowerCase();
+  const matches = all.filter(c => !qq || c.name.toLowerCase().includes(qq) || c.group.toLowerCase().includes(qq));
+  let html = '', group = '';
+  matches.forEach(c => {
+    if (c.group !== group) { group = c.group; html += `<div class="combo-group">${esc(group)}</div>`; }
+    html += `<div class="combo-item" data-action="pick-cat" data-val="${c.id}" data-name="${esc(c.name)}">${c.icon} ${esc(c.name)}</div>`;
+  });
+  if (qq && !all.some(c => c.name.toLowerCase() === qq)) {
+    html += `<div class="combo-item add" data-action="pick-cat" data-val="new" data-name="${esc(q.trim())}">＋ Add “${esc(q.trim())}” as a new category</div>`;
+  }
+  list.innerHTML = html || '<div class="combo-empty">No match</div>';
+  list.classList.remove('hidden');
+}
+function hideCombo() { $('#cat-list')?.classList.add('hidden'); }
+
+function openNewSpaceSheet() {
+  const people = peopleIShareWith();
+  openSheet(`${sheetHead('Create a space', 'Name it anything: Family, Joint, Home, Goa Trip…')}
+    <div class="field"><span>Space name</span><input id="sp-name" placeholder="e.g. Family">
+      <div class="name-chips">${['Family', 'Joint', 'Home', 'Parents', 'Trip'].map(n => `<button class="fchip" data-action="suggest-name" data-name="${n}">${n}</button>`).join('')}</div></div>
+    ${people.length ? `<div class="field"><span>Add people you already share with</span>${people.map(p => `<label class="check">${avatar(p)}<span style="flex:1">${esc(p.name)}</span><input type="checkbox" class="sp-person" value="${p.id}"></label>`).join('')}</div>` : ''}
+    <div class="field"><span>Invite by email <em>(optional, comma separated)</em></span><input id="sp-emails" placeholder="priya@example.com, mom@example.com"></div>
+    <div class="info-box">You'll be the owner. Members can add expenses; owners and admins can manage members.</div>
+    <div class="sheet-actions"><button class="btn primary" data-action="create-space">Create space</button></div>`);
+  setTimeout(() => $('#sp-name')?.focus(), 260);
+}
+
+function openMembersSheet() {
+  const sp = spaceById(ui.spaceId);
+  const myRole = roleIn(sp.id);
+  const canManage = myRole === 'owner' || myRole === 'admin';
+  const rows = membersOf(sp.id).map(m => {
+    const u = userById(m.userId);
+    const editableRole = canManage && m.role !== 'owner' && m.userId !== S.currentUserId;
+    return `<div class="list-row">${avatar(u)}<div class="grow"><b>${esc(u.name)}${m.userId === S.currentUserId ? ' (you)' : ''}</b><div class="meta">${esc(u.email)}</div></div>
+      ${editableRole ? `<select data-change="role" data-uid="${u.id}" style="width:auto;padding:6px">${['admin', 'member'].map(r => `<option ${m.role === r ? 'selected' : ''}>${r}</option>`).join('')}</select>
+        <button class="icon-btn" data-action="remove-member" data-uid="${u.id}" title="Remove">✕</button>` : `<span class="badge muted">${m.role}</span>`}</div>`;
+  }).join('');
+  openSheet(`${sheetHead('Members', esc(sp.name))}
+    <div class="box" style="padding:4px 12px;border:1px solid var(--line)">${rows}</div>
+    ${canManage ? `<div class="field"><span>Invite a member</span><div class="inline"><input id="inv-email" type="email" placeholder="email address"><button class="btn primary" data-action="invite-member">Invite</button></div></div>
+      <div class="info-box">Or share invite code <b>${esc(sp.inviteCode)}</b>. In the real app they'd enter it after signing up.</div>` : ''}
+    ${myRole === 'owner' ? `<div class="field"><span>Rename space</span><div class="inline"><input id="sp-rename" value="${esc(sp.name)}"><button class="btn" data-action="rename-space">Save</button></div></div>` : ''}
+    <div class="sheet-actions">${myRole === 'owner' ? '<button class="btn danger" data-action="delete-space">Delete space</button>' : '<button class="btn danger" data-action="leave-space">Leave space</button>'}</div>`);
+}
+
+function openCardSheet(cardId) {
+  const c = cardId ? cardById(cardId) : null;
+  const v = c || {name:'', last4:'', limitPaise:null, statementDay:15, dueRule:{type:'days_after_statement', value:20}, reminderDaysBefore:3, color:CARD_COLORS[S.cards.length % CARD_COLORS.length], isActive:true};
+  sheetCtx = {kind:'card', id: cardId, color: v.color};
+  const people = peopleIShareWith();
+  const days = (sel) => Array.from({length:31}, (_, i) => `<option value="${i + 1}" ${sel === i + 1 ? 'selected' : ''}>${ordinal(i + 1)}</option>`).join('');
+  const fixed = v.dueRule.type === 'fixed_day';
+  openSheet(`${sheetHead(c ? 'Edit card' : 'Add credit card', 'Only the card name is stored, no card number or CVV.')}
+    <div class="field"><span>Card name</span><input id="cd-name" placeholder="e.g. HDFC Millennia" value="${esc(v.name)}"></div>
+    <div class="inline">
+      <div class="field" style="flex:1"><span>Last 4 digits <em>(optional)</em></span><input id="cd-last4" inputmode="numeric" maxlength="4" placeholder="1234" value="${esc(v.last4 || '')}"></div>
+      <div class="field" style="flex:1"><span>Credit limit <em>(optional)</em></span><input id="cd-limit" type="number" min="0" placeholder="₹" value="${v.limitPaise ? v.limitPaise / 100 : ''}"></div>
+    </div>
+    <div class="field"><span>Statement (billing) day</span><select id="cd-stmt">${days(v.statementDay)}</select></div>
+    <div class="field"><span>Payment due date</span>
+      <label class="radio"><input type="radio" name="duetype" value="days_after_statement" ${!fixed ? 'checked' : ''}> A number of days after the statement</label>
+      <div id="due-days" class="${fixed ? 'hidden' : ''}"><div class="inline"><input id="cd-duedays" type="number" min="1" max="60" value="${!fixed ? v.dueRule.value : 20}"><span class="meta">days</span></div></div>
+      <label class="radio"><input type="radio" name="duetype" value="fixed_day" ${fixed ? 'checked' : ''}> A fixed day of the month</label>
+      <div id="due-fixed" class="${fixed ? '' : 'hidden'}"><select id="cd-dueday">${days(fixed ? v.dueRule.value : 5)}</select></div>
+    </div>
+    <div class="field"><span>Remind me before due date</span><div class="inline"><input id="cd-remind" type="number" min="0" max="15" value="${v.reminderDaysBefore}"><span class="meta">days</span></div></div>
+    <div class="field"><span>Colour</span><div class="swatches">${CARD_COLORS.map(col => `<span class="sw ${col === v.color ? 'on' : ''}" style="background:${col}" data-action="pick-color" data-c="${col}"></span>`).join('')}</div></div>
+    ${people.length ? `<div class="field"><span>Family members who can use this card</span>${people.map(p => `<label class="check">${avatar(p)}<span style="flex:1">${esc(p.name)}</span><input type="checkbox" class="cd-share" value="${p.id}" ${c && S.cardAccess.some(a => a.cardId === c.id && a.userId === p.id) ? 'checked' : ''}></label>`).join('')}
+      <div class="meta">Purchases they make go on your statement and show who used the card.</div></div>` : ''}
+    ${c ? '<div class="meta">Changing the statement day moves purchases into new billing cycles.</div>' : ''}
+    <div class="sheet-actions">${c ? `<button class="btn" data-action="archive-card">${c.isActive ? 'Archive' : 'Unarchive'}</button>` : ''}<button class="btn primary" data-action="save-card">Save card</button></div>`);
+}
+
+function openPaySheet(key) {
+  const s = statementByKey(key);
+  sheetCtx = {kind:'pay', key};
+  const early = s.status === 'upcoming';
+  openSheet(`${sheetHead(early ? 'Pay early' : 'Mark as paid', `${esc(s.card.name)} · ${early ? 'current cycle' : monthYear(s.stmtDate) + ' statement'}`)}
+    <div class="field"><span>Amount paid</span><div class="amount-wrap"><span>₹</span><input id="py-amt" type="number" inputmode="decimal" step="0.01" min="0" value="${s.remaining / 100}"></div>
+      <div class="name-chips"><button class="fchip" data-action="pay-chip" data-amt="${s.remaining}">Full ${inr(s.remaining)}</button>
+      ${s.minDue ? `<button class="fchip" data-action="pay-chip" data-amt="${s.minDue}">Minimum ${inr(s.minDue)}</button>` : ''}</div></div>
+    <div class="field"><span>Paid on</span><input id="py-date" type="date" value="${iso(today())}"></div>
+    <div class="field"><span>Note <em>(optional)</em></span><input id="py-note" placeholder="e.g. Paid from SBI savings"></div>
+    <div class="info-box">Paying the bill isn't counted as spending again. The purchases were already counted when you swiped.</div>
+    <div class="sheet-actions"><button class="btn primary" data-action="save-payment">Save payment</button></div>`);
+}
+
+function openBillSheet(key) {
+  const s = statementByKey(key);
+  sheetCtx = {kind:'bill', key};
+  openSheet(`${sheetHead('Bank bill amount', `${esc(s.card.name)} · ${monthYear(s.stmtDate)} statement`)}
+    <div class="info-box">Tracked purchases in this cycle: <b>${inr(s.computed)}</b>. Enter the total from your bank's statement. Any difference shows up as untracked spending (small expenses you didn't log, fees or interest).</div>
+    <div class="field"><span>Total amount due (from bank)</span><div class="amount-wrap"><span>₹</span><input id="bl-amt" type="number" step="0.01" min="0" value="${(s.actual ?? s.computed) / 100}"></div></div>
+    <div class="field"><span>Minimum amount due <em>(optional)</em></span><input id="bl-min" type="number" step="0.01" min="0" value="${s.minDue != null ? s.minDue / 100 : ''}"></div>
+    <div class="sheet-actions">${s.actual != null ? '<button class="btn" data-action="clear-bill">Clear</button>' : ''}<button class="btn primary" data-action="save-bill">Save</button></div>`);
+}
+
+function openStmtSheet(key) {
+  const s = statementByKey(key);
+  const isOwner = s.card.ownerUserId === S.currentUserId;
+  sheetCtx = {kind:'stmt', key};
+  const purchases = [...s.exps].sort((a, b) => a.date.localeCompare(b.date)).map(e => {
+    const c = catById(e.categoryId), sp = spaceById(e.spaceId);
+    return `<div class="list-row"><span>${c.icon}</span><div class="grow"><b>${esc(c.name)}</b><div class="meta">${fmtDate(e.date)} · ${esc(sp ? spaceName(sp) : '')} · ${esc(userById(e.paidBy)?.name || '')}${e.comment ? ' · ' + esc(e.comment) : ''}</div></div><b class="${e.isRefund ? 'exp-amt refund' : ''}">${e.isRefund ? '−' : ''}${inr(e.amountPaise)}</b></div>`;
+  }).join('');
+  const pays = s.pays.map(p => `<div class="list-row"><span>✅</span><div class="grow"><b>${inr(p.amountPaise)}</b> <span class="badge muted">${p.type}</span><div class="meta">${fmtDateY(p.date)}${p.note ? ' · ' + esc(p.note) : ''}</div></div>
+      ${isOwner ? `<button class="icon-btn" data-action="delete-payment" data-id="${p.id}" title="Delete payment">🗑</button>` : ''}</div>`).join('');
+  const spaces = memberSpaces();
+  const gap = s.untracked > 0 && !s.gapIgnored && isOwner ? `<div class="gap"><b>${inr(s.untracked)} untracked.</b> The bank bill is higher than your tracked purchases.
+      <div class="field" style="margin:8px 0"><span>Add it as a Miscellaneous expense in</span><select id="misc-space">${spaces.map(sp => `<option value="${sp.id}">${esc(spaceName(sp))}</option>`).join('')}</select></div>
+      <div class="row-btns"><button class="btn small primary" data-action="add-misc" data-key="${s.key}">Add as Miscellaneous</button><button class="btn small" data-action="ignore-gap" data-key="${s.key}">Ignore</button></div></div>`
+    : s.untracked > 0 && s.gapIgnored ? `<div class="meta">${inr(s.untracked)} untracked difference ignored. It isn't counted in spending reports.</div>` : '';
+  const b = statementBadge(s);
+  openSheet(`${sheetHead(s.status === 'upcoming' ? 'Current cycle' : monthYear(s.stmtDate) + ' statement', `${esc(s.card.name)} · ${fmtDate(s.cycleStart)} – ${fmtDate(s.stmtDate)} · due ${fmtDateY(s.dueDate)}`)}
+    <div style="margin:6px 0"><span class="badge ${b.cls}">${b.label}</span></div>
+    <div class="grid4"><div><small>Tracked</small><b>${inr(s.computed)}</b></div><div><small>Bank bill</small><b>${s.actual != null ? inr(s.actual) : '—'}</b></div>
+      <div><small>Paid</small><b>${inr(s.paid)}</b></div><div><small>Remaining</small><b>${inr(s.remaining)}</b></div></div>
+    ${gap}
+    <div class="section-title">Purchases (${s.exps.length})</div>
+    ${purchases || '<div class="meta">No purchases in this cycle yet.</div>'}
+    <div class="section-title">Payments</div>
+    ${pays || '<div class="meta">No payments recorded.</div>'}`);
+}
+
+function openGoogleSheet() {
+  openSheet(`${sheetHead('Choose an account', 'Google sign-in is simulated in this prototype')}
+    ${S.users.map(u => `<div class="list-row" style="cursor:pointer" data-action="login-demo" data-uid="${u.id}">${avatar(u)}<div class="grow"><b>${esc(u.name)}</b><div class="meta">${esc(u.email)}</div></div></div>`).join('')}`);
+}
+
+/* ---------- toast ---------- */
+let toastTimer = null, undoFn = null;
+function toast(msg, undo) {
+  const el = $('#toast');
+  undoFn = undo || null;
+  el.innerHTML = `<span>${esc(msg)}</span>${undo ? '<button data-action="undo">Undo</button>' : ''}`;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.classList.remove('show'); undoFn = null; }, undo ? 5000 : 2400);
+}
+
+/* ---------- render ---------- */
+let lastScrollKey = '', lastScroll = 0;
+function render() {
+  stmtCache.clear();
+  const app = $('#app');
+  if (!S.currentUserId || !me()) { S.currentUserId = null; app.innerHTML = screenLogin(); return; }
+  const key = ui.screen + '|' + ui.spaceId + '|' + ui.cardId;
+  const prev = $('.content');
+  if (prev && key === lastScrollKey) lastScroll = prev.scrollTop; else lastScroll = 0;
+  const screens = {space: screenSpace, cards: screenCards, card: screenCard, settings: screenSettings};
+  app.innerHTML = (screens[ui.screen] || screenHome)() + navBar();
+  lastScrollKey = key;
+  const cont = $('.content');
+  if (cont) cont.scrollTop = lastScroll;
+}
+function go(screen, extra = {}) { Object.assign(ui, {screen}, extra); lastScrollKey = ''; render(); }
+
+function loginAs(u) {
+  S.currentUserId = u.id;
+  save();
+  closeSheet();
+  go('home', {filter:'all', month: curMonth()});
+  toast('Logged in as ' + u.name);
+}
+
+/* ---------- actions ---------- */
+const actions = {
+  'close-sheet': () => closeSheet(),
+  'undo': () => { if (undoFn) { undoFn(); undoFn = null; $('#toast').classList.remove('show'); } },
+
+  'toggle-signup': () => { ui.signup = !ui.signup; render(); },
+  'login-demo': d => loginAs(userById(d.uid)),
+  'login-google': () => openGoogleSheet(),
+  'login-submit': () => {
+    const email = ($('#l-email').value || '').trim().toLowerCase();
+    const pass = $('#l-pass').value;
+    if (!/^\S+@\S+\.\S+$/.test(email)) return toast('Enter a valid email');
+    if (!pass) return toast('Enter a password');
+    let u = S.users.find(x => x.email === email);
+    if (ui.signup) {
+      const name = ($('#l-name').value || '').trim();
+      if (!name) return toast('Enter your name');
+      if (u) return toast('An account with this email already exists');
+      u = createUser(name, email);
+      ui.signup = false;
+    } else if (!u) return toast('No account found. Create one first.');
+    loginAs(u);
+  },
+  'logout': () => { S.currentUserId = null; save(); go('home'); },
+  'reset-demo': () => {
+    if (!confirm('Reset all demo data? Anything you added will be lost.')) return;
+    localStorage.removeItem(STORE_KEY); seed(); save(); go('home');
+  },
+
+  'nav': d => go(d.to),
+  'nav-home': () => go('home'),
+  'nav-cards': () => go('cards'),
+  'open-space': d => go('space', {spaceId: d.id, filter:'all', month: curMonth()}),
+  'month-prev': () => { ui.month = shiftMonth(ui.month, -1); render(); },
+  'month-next': () => { ui.month = shiftMonth(ui.month, 1); render(); },
+  'filter': d => { ui.filter = d.f; render(); },
+
+  'add-expense': () => openExpenseSheet(null, ui.spaceId),
+  'lump-sum': () => openExpenseSheet(null, ui.spaceId, {categoryId:'misc', comment:'Small expenses (lump sum)'}),
+  'edit-expense': d => openExpenseSheet(d.id),
+  'pick-mode': (d, el) => {
+    sheetCtx.mode = d.mode;
+    $$('.seg-btn').forEach(b => b.classList.toggle('on', b === el));
+    $('#card-row').classList.toggle('hidden', d.mode !== 'credit');
+  },
+  'pick-cat': d => {
+    $('#f-cat').value = d.name;
+    $('#f-catid').value = d.val === 'new' ? 'new:' + d.name : d.val;
+    hideCombo();
+  },
+  'save-expense': () => {
+    const amt = toPaise($('#f-amount').value);
+    if (!(amt > 0)) return toast('Enter an amount');
+    let catId = $('#f-catid').value;
+    const typed = $('#f-cat').value.trim();
+    if (!catId && typed) {
+      const match = [...S.categories.filter(c => c.spaceId === sheetCtx.spaceId), ...DEFAULT_CATEGORIES].find(c => c.name.toLowerCase() === typed.toLowerCase());
+      catId = match ? match.id : '';
+    }
+    if (!catId) return toast('Pick a type of expense from the list');
+    const mode = sheetCtx.mode;
+    let cardId = null;
+    if (mode === 'credit') {
+      const sel = $('#f-card');
+      if (!sel) return toast('No credit card available. Pick another mode.');
+      cardId = sel.value;
+    }
+    if (catId.startsWith('new:')) {
+      const c = {id: uid('cat'), spaceId: sheetCtx.spaceId, name: catId.slice(4), icon:'🏷️'};
+      S.categories.push(c);
+      catId = c.id;
+    }
+    const sp = spaceById(sheetCtx.spaceId);
+    const data = {
+      amountPaise: amt, categoryId: catId, paymentMode: mode, cardId,
+      paidBy: $('#f-paidby') ? $('#f-paidby').value : sp.ownerId,
+      date: $('#f-date').value || iso(today()),
+      comment: $('#f-comment').value.trim(),
+      isRefund: $('#f-refund').checked,
+    };
+    const wasNew = !sheetCtx.id;
+    if (wasNew) {
+      S.expenses.push({id: uid('e'), spaceId: sp.id, createdBy: S.currentUserId, createdAt: new Date().toISOString(), updatedAt: null, deletedAt: null, isAdjustment: false, ...data});
+    } else {
+      Object.assign(S.expenses.find(x => x.id === sheetCtx.id), data, {updatedAt: new Date().toISOString()});
+    }
+    S.prefs[S.currentUserId] = {lastMode: mode, lastCard: cardId || (S.prefs[S.currentUserId] || {}).lastCard || null};
+    save(); closeSheet();
+    if (data.date.slice(0, 7) !== ui.month) ui.month = data.date.slice(0, 7);
+    render();
+    toast(wasNew ? 'Expense saved' : 'Expense updated');
+  },
+  'delete-expense': () => {
+    const e = S.expenses.find(x => x.id === sheetCtx.id);
+    e.deletedAt = new Date().toISOString();
+    save(); closeSheet(); render();
+    toast('Expense deleted', () => { e.deletedAt = null; save(); render(); });
+  },
+
+  'new-space': () => openNewSpaceSheet(),
+  'suggest-name': d => { $('#sp-name').value = d.name; },
+  'create-space': () => {
+    const name = $('#sp-name').value.trim();
+    if (!name) return toast('Give the space a name');
+    if (name.toLowerCase() === 'personal') return toast('Personal already exists. Pick another name.');
+    const sp = {id: uid('s'), name, type:'shared', ownerId: S.currentUserId, inviteCode: 'JOIN-' + Math.random().toString(36).slice(2, 6).toUpperCase()};
+    S.spaces.push(sp);
+    S.members.push({spaceId: sp.id, userId: S.currentUserId, role:'owner'});
+    const ids = new Set($$('.sp-person:checked').map(x => x.value));
+    $('#sp-emails').value.split(',').map(x => x.trim().toLowerCase()).filter(x => /^\S+@\S+\.\S+$/.test(x)).forEach(email => {
+      const u = S.users.find(x => x.email === email) || createUser(email.split('@')[0], email);
+      ids.add(u.id);
+    });
+    ids.delete(S.currentUserId);
+    ids.forEach(id => S.members.push({spaceId: sp.id, userId: id, role:'member'}));
+    save(); closeSheet();
+    go('space', {spaceId: sp.id, filter:'all', month: curMonth()});
+    toast(`"${name}" created${ids.size ? ` with ${ids.size} member${ids.size === 1 ? '' : 's'}` : ''}`);
+  },
+  'manage-members': () => openMembersSheet(),
+  'invite-member': () => {
+    const email = $('#inv-email').value.trim().toLowerCase();
+    if (!/^\S+@\S+\.\S+$/.test(email)) return toast('Enter a valid email');
+    const u = S.users.find(x => x.email === email) || createUser(email.split('@')[0], email);
+    if (roleIn(ui.spaceId, u.id)) return toast(u.name + ' is already a member');
+    S.members.push({spaceId: ui.spaceId, userId: u.id, role:'member'});
+    save(); openMembersSheet(); render();
+    toast(u.name + ' added to the space');
+  },
+  'remove-member': d => {
+    const u = userById(d.uid);
+    if (!confirm(`Remove ${u.name} from this space? Their expenses stay in the space.`)) return;
+    S.members = S.members.filter(m => !(m.spaceId === ui.spaceId && m.userId === d.uid));
+    save(); openMembersSheet(); render();
+  },
+  'rename-space': () => {
+    const name = $('#sp-rename').value.trim();
+    if (!name) return;
+    spaceById(ui.spaceId).name = name;
+    save(); closeSheet(); render(); toast('Space renamed');
+  },
+  'delete-space': () => {
+    const sp = spaceById(ui.spaceId);
+    if (!confirm(`Delete "${sp.name}" and all its expenses for everyone?`)) return;
+    S.spaces = S.spaces.filter(s => s.id !== sp.id);
+    S.members = S.members.filter(m => m.spaceId !== sp.id);
+    S.expenses.forEach(e => { if (e.spaceId === sp.id) e.deletedAt = new Date().toISOString(); });
+    save(); closeSheet(); go('home'); toast('Space deleted');
+  },
+  'leave-space': () => {
+    if (!confirm('Leave this space? You will no longer see its expenses.')) return;
+    S.members = S.members.filter(m => !(m.spaceId === ui.spaceId && m.userId === S.currentUserId));
+    save(); closeSheet(); go('home'); toast('You left the space');
+  },
+
+  'open-card': d => go('card', {cardId: d.id}),
+  'add-card': () => openCardSheet(null),
+  'edit-card': () => openCardSheet(ui.cardId),
+  'pick-color': (d, el) => { sheetCtx.color = d.c; $$('.sw').forEach(s => s.classList.toggle('on', s === el)); },
+  'save-card': () => {
+    const name = $('#cd-name').value.trim();
+    if (!name) return toast('Enter the card name');
+    const last4 = $('#cd-last4').value.trim();
+    if (last4 && !/^\d{4}$/.test(last4)) return toast('Last 4 digits must be 4 numbers');
+    const dueType = $('input[name="duetype"]:checked').value;
+    const dueValue = dueType === 'fixed_day' ? parseInt($('#cd-dueday').value, 10) : parseInt($('#cd-duedays').value, 10);
+    if (!(dueValue >= 1)) return toast('Enter the due date');
+    const limit = $('#cd-limit').value;
+    const data = {
+      name, last4, limitPaise: limit ? toPaise(limit) : null,
+      statementDay: parseInt($('#cd-stmt').value, 10), dueRule: {type: dueType, value: dueValue},
+      reminderDaysBefore: Math.max(0, parseInt($('#cd-remind').value, 10) || 0), color: sheetCtx.color,
+    };
+    const wasNew = !sheetCtx.id;
+    let card;
+    if (wasNew) { card = {id: uid('c'), ownerUserId: S.currentUserId, isActive: true, ...data}; S.cards.push(card); }
+    else { card = cardById(sheetCtx.id); Object.assign(card, data); }
+    S.cardAccess = S.cardAccess.filter(a => a.cardId !== card.id);
+    $$('.cd-share:checked').forEach(x => S.cardAccess.push({cardId: card.id, userId: x.value}));
+    save(); closeSheet();
+    go('card', {cardId: card.id});
+    toast(wasNew ? 'Card added' : 'Card updated');
+  },
+  'archive-card': () => {
+    const c = cardById(sheetCtx.id);
+    c.isActive = !c.isActive;
+    save(); closeSheet(); render();
+    toast(c.isActive ? 'Card restored' : 'Card archived. Its history is kept.');
+  },
+  'pay-stmt': d => openPaySheet(d.key),
+  'pay-chip': d => { $('#py-amt').value = d.amt / 100; },
+  'save-payment': () => {
+    const amt = toPaise($('#py-amt').value);
+    if (!(amt > 0)) return toast('Enter the amount paid');
+    const s = statementByKey(sheetCtx.key);
+    const type = amt >= s.remaining ? 'full' : (s.minDue && amt === s.minDue ? 'minimum' : 'partial');
+    S.payments.push({id: uid('pay'), cardId: s.card.id, stmtKey: s.key, amountPaise: amt, date: $('#py-date').value || iso(today()), type, note: $('#py-note').value.trim()});
+    save(); closeSheet(); render();
+    const after = statementByKey(s.key);
+    if (after.status === 'upcoming') toast(`Early payment saved. ${inr(after.remaining)} spent since then in this cycle.`);
+    else toast(after.remaining === 0 ? 'Payment saved. Bill marked as paid.' : `Payment saved. ${inr(after.remaining)} still due.`);
+  },
+  'delete-payment': d => {
+    if (!confirm('Delete this payment? The bill will show as unpaid again.')) return;
+    const key = sheetCtx.key;
+    S.payments = S.payments.filter(p => p.id !== d.id);
+    save(); render(); openStmtSheet(key);
+  },
+  'bill-amt': d => openBillSheet(d.key),
+  'save-bill': () => {
+    const amt = toPaise($('#bl-amt').value);
+    if (!(amt >= 0)) return toast('Enter the bill amount');
+    const min = $('#bl-min').value;
+    const meta = S.statementMeta[sheetCtx.key] || {};
+    S.statementMeta[sheetCtx.key] = {...meta, actualPaise: amt, minDuePaise: min ? toPaise(min) : null, gapIgnored: false};
+    save(); closeSheet(); render(); toast('Bill amount saved');
+  },
+  'clear-bill': () => {
+    delete S.statementMeta[sheetCtx.key];
+    save(); closeSheet(); render(); toast('Bill amount cleared');
+  },
+  'stmt-details': d => openStmtSheet(d.key),
+  'add-misc': d => {
+    const s = statementByKey(d.key);
+    const spaceId = $('#misc-space').value;
+    S.expenses.push({id: uid('e'), spaceId, categoryId:'misc', amountPaise: s.untracked, paymentMode:'credit', cardId: s.card.id,
+      paidBy: S.currentUserId, createdBy: S.currentUserId, comment:'Untracked spending (from bank bill)', date: s.stmtIso,
+      isRefund:false, isAdjustment:true, createdAt: new Date().toISOString(), updatedAt:null, deletedAt:null});
+    save(); render(); openStmtSheet(d.key);
+    toast(`${inr(s.untracked)} added to ${spaceName(spaceById(spaceId))}`);
+  },
+  'ignore-gap': d => {
+    S.statementMeta[d.key] = {...(S.statementMeta[d.key] || {}), gapIgnored: true};
+    save(); render(); openStmtSheet(d.key);
+  },
+
+  'export-csv': () => {
+    const rows = [['Date', 'Space', 'Category', 'Amount (INR)', 'Refund', 'Payment mode', 'Card', 'Paid by', 'Added by', 'Comment', 'Payment status']];
+    const vis = new Set(visibleSpaces().map(s => s.id));
+    liveExpenses().filter(e => vis.has(e.spaceId)).sort((a, b) => a.date.localeCompare(b.date)).forEach(e => rows.push([
+      e.date, spaceName(spaceById(e.spaceId)), catById(e.categoryId).name, (e.amountPaise / 100).toFixed(2), e.isRefund ? 'yes' : '',
+      modeById(e.paymentMode).label, e.cardId ? (cardById(e.cardId)?.name || '') : '', userById(e.paidBy)?.name || '',
+      userById(e.createdBy)?.name || '', e.comment || '', expenseStatus(e).label]));
+    const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], {type:'text/csv'}));
+    a.download = `expenses-${iso(today())}.csv`;
+    a.click();
+    toast(`Exported ${rows.length - 1} expenses`);
+  },
+};
+
+/* ---------- events ---------- */
+document.addEventListener('click', ev => {
+  if (!ev.target.closest('.combo')) hideCombo();
+  const el = ev.target.closest('[data-action]');
+  if (!el) return;
+  if (el.tagName === 'A') ev.preventDefault();
+  const fn = actions[el.dataset.action];
+  if (fn) fn(el.dataset, el, ev);
+});
+
+document.addEventListener('change', ev => {
+  const t = ev.target;
+  if (t.id === 'f-paidby') { $('#card-row').innerHTML = cardSelectHtml(t.value, $('#f-card')?.value, ''); return; }
+  if (t.name === 'duetype') {
+    $('#due-days').classList.toggle('hidden', t.value !== 'days_after_statement');
+    $('#due-fixed').classList.toggle('hidden', t.value !== 'fixed_day');
+    return;
+  }
+  const c = t.dataset.change;
+  if (c === 'role') {
+    const m = S.members.find(x => x.spaceId === ui.spaceId && x.userId === t.dataset.uid);
+    if (m) { m.role = t.value; save(); toast(`${userById(m.userId).name} is now ${t.value}`); }
+  } else if (c === 'track') {
+    me().trackingMode = t.value; save(); render();
+  } else if (c === 'threshold') {
+    me().threshold = Math.max(0, parseInt(t.value, 10) || 0); save(); render();
+  } else if (c === 'viewer') {
+    const owner = S.currentUserId, viewer = t.dataset.uid;
+    S.personalViewers = S.personalViewers.filter(v => !(v.ownerUserId === owner && v.viewerUserId === viewer));
+    if (t.checked) S.personalViewers.push({ownerUserId: owner, viewerUserId: viewer});
+    save();
+    toast(`${userById(viewer).name} ${t.checked ? 'can now view' : 'can no longer view'} your Personal space`);
+  }
+});
+
+document.addEventListener('input', ev => {
+  if (ev.target.id === 'f-cat') { $('#f-catid').value = ''; renderCatList(ev.target.value); }
+});
+document.addEventListener('focusin', ev => {
+  if (ev.target.id === 'f-cat' && !ev.target.disabled) { ev.target.select(); renderCatList(''); }
+});
+document.addEventListener('keydown', ev => {
+  if (ev.key === 'Enter' && ev.target.id === 'f-cat') { ev.preventDefault(); $('#cat-list .combo-item')?.click(); }
+  if (ev.key === 'Enter' && ['l-email', 'l-pass', 'l-name'].includes(ev.target.id)) actions['login-submit']();
+  if (ev.key === 'Escape' && $('#sheet-root').innerHTML) closeSheet();
+});
+
+load();
+render();
+</script>
+</body>
+</html>

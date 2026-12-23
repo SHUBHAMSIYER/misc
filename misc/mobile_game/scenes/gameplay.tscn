@@ -1,0 +1,269 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay.gd" id="1_gameplay"]
+[ext_resource type="Script" path="res://scripts/office3d/office_view_3d.gd" id="2_office"]
+[ext_resource type="Script" path="res://scripts/ui/character_stage.gd" id="3_stage"]
+
+[node name="Gameplay" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gameplay")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.176, 0.137, 0.314, 1)
+
+[node name="Layout" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 34
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 20
+
+[node name="VBox" type="VBoxContainer" parent="Layout"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TopBar" type="HBoxContainer" parent="Layout/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="LevelTitleLabel" type="Label" parent="Layout/VBox/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.824, 0.247, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.07, 0.18, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 28
+text = "Level title"
+vertical_alignment = 1
+text_overrun_behavior = 3
+
+[node name="BackToMenuButton" type="Button" parent="Layout/VBox/TopBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 58)
+layout_mode = 2
+text = "MENU"
+
+[node name="TimerRow" type="HBoxContainer" parent="Layout/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TimerLabel" type="Label" parent="Layout/VBox/TimerRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(310, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "5 PM in 50s"
+text_overrun_behavior = 3
+
+[node name="TimerBar" type="ProgressBar" parent="Layout/VBox/TimerRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+value = 100.0
+show_percentage = false
+
+[node name="SuspicionRow" type="HBoxContainer" parent="Layout/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SuspicionLabel" type="Label" parent="Layout/VBox/SuspicionRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(310, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "Suspicion 0%"
+text_overrun_behavior = 3
+
+[node name="SuspicionBar" type="ProgressBar" parent="Layout/VBox/SuspicionRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+show_percentage = false
+
+[node name="MeltdownRow" type="HBoxContainer" parent="Layout/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="MeltdownLabel" type="Label" parent="Layout/VBox/MeltdownRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(310, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "Meltdown 0%"
+text_overrun_behavior = 3
+
+[node name="MeltdownBar" type="ProgressBar" parent="Layout/VBox/MeltdownRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+show_percentage = false
+
+[node name="CommentBubble" type="PanelContainer" parent="Layout/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 92)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="CommentLabel" type="Label" parent="Layout/VBox/CommentBubble"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.169, 0.137, 0.251, 1)
+theme_override_font_sizes/font_size = 21
+text = "..."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+max_lines_visible = 3
+
+[node name="OfficeView" type="Control" parent="Layout/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("2_office")
+
+[node name="HintLabel" type="Label" parent="Layout/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.85)
+theme_override_font_sizes/font_size = 21
+text = "Tap the glowing spot to sneak ahead."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+max_lines_visible = 2
+
+[node name="PrankButton" type="Button" parent="Layout/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 104)
+layout_mode = 2
+text = "No prank here"
+autowrap_mode = 3
+
+[node name="PrankProgress" type="ProgressBar" parent="Layout/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+mouse_filter = 2
+show_percentage = false
+
+[node name="ManagerBanner" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 30.0
+offset_top = 830.0
+offset_right = -30.0
+offset_bottom = 960.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="BannerLabel" type="Label" parent="ManagerBanner"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.07, 0.18, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 30
+text = "Banner"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="IntroOverlay" type="ColorRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.03, 0.1, 0.82)
+
+[node name="Center" type="CenterContainer" parent="IntroOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="IntroPanel" type="PanelContainer" parent="IntroOverlay/Center"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(650, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="IntroOverlay/Center/IntroPanel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="IntroTitleLabel" type="Label" parent="IntroOverlay/Center/IntroPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.824, 0.247, 1)
+theme_override_colors/font_outline_color = Color(0.169, 0.137, 0.251, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 38
+text = "Level title"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="IntroStage" type="Control" parent="IntroOverlay/Center/IntroPanel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 220)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("3_stage")
+
+[node name="IntroBodyLabel" type="Label" parent="IntroOverlay/Center/IntroPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.169, 0.137, 0.251, 1)
+theme_override_font_sizes/font_size = 22
+text = "Instructions"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="StartButton" type="Button" parent="IntroOverlay/Center/IntroPanel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+text = "SNEAK OUT"
+
+[node name="ChangeManagerButton" type="Button" parent="IntroOverlay/Center/IntroPanel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+text = "Not your manager? Change"

@@ -1,0 +1,4331 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Users\\sir5\\AppData\\Local\\node-portable\\node-v22.14.0-win-x64\\node.exe",
+      "D:\\nosave\\Playwirght\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--workers=4",
+      "--reporter=json"
+    ],
+    "configFile": "D:\\nosave\\Playwirght\\playwright.config.ts",
+    "rootDir": "D:/nosave/Playwirght/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 4
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/nosave/Playwirght/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "api",
+        "name": "api",
+        "testDir": "D:/nosave/Playwirght/tests/api",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "D:/nosave/Playwirght/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "ui-chromium",
+        "name": "ui-chromium",
+        "testDir": "D:/nosave/Playwirght/tests/ui",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "D:/nosave/Playwirght/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "e2e",
+        "name": "e2e",
+        "testDir": "D:/nosave/Playwirght/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\nosave\\Playwirght\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "name": "api",
+        "testDir": "D:\\nosave\\Playwirght\\tests\\api",
+        "snapshotDir": "D:\\nosave\\Playwirght\\tests\\api",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "trace": "on-first-retry",
+          "screenshot": "only-on-failure",
+          "actionTimeout": 15000,
+          "navigationTimeout": 30000
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "api"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\nosave\\Playwirght\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "name": "ui-chromium",
+        "testDir": "D:\\nosave\\Playwirght\\tests\\ui",
+        "snapshotDir": "D:\\nosave\\Playwirght\\tests\\ui",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "trace": "on-first-retry",
+          "screenshot": "only-on-failure",
+          "actionTimeout": 15000,
+          "navigationTimeout": 30000,
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "baseURL": "https://practicesoftwaretesting.com",
+          "testIdAttribute": "data-test"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "ui-chromium"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\nosave\\Playwirght\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "name": "e2e",
+        "testDir": "D:\\nosave\\Playwirght\\tests\\e2e",
+        "snapshotDir": "D:\\nosave\\Playwirght\\tests\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "trace": "on-first-retry",
+          "screenshot": "only-on-failure",
+          "actionTimeout": 15000,
+          "navigationTimeout": 30000,
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "baseURL": "https://practicesoftwaretesting.com",
+          "testIdAttribute": "data-test"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "e2e"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 4,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "api\\access-control.api.spec.ts",
+      "file": "api/access-control.api.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "API - Access control",
+          "file": "api/access-control.api.spec.ts",
+          "line": 12,
+          "column": 6,
+          "specs": [
+            {
+              "title": "GET /users rejects an anonymous caller with 401",
+              "ok": true,
+              "tags": [
+                "smoke",
+                "api",
+                "security"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 780,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:24.770Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "dbf5f4e7adf8f36c3063-18cfd03c28995207e37f",
+              "file": "api/access-control.api.spec.ts",
+              "line": 14,
+              "column": 5
+            },
+            {
+              "title": "GET /users rejects a customer with 403",
+              "ok": true,
+              "tags": [
+                "regression",
+                "api",
+                "security"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 2103,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:24.438Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "dbf5f4e7adf8f36c3063-644a739a12a869f95491",
+              "file": "api/access-control.api.spec.ts",
+              "line": 20,
+              "column": 5
+            },
+            {
+              "title": "GET /reports/total-sales-of-years rejects an anonymous caller with 401",
+              "ok": true,
+              "tags": [
+                "smoke",
+                "api",
+                "security"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 987,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:23.931Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "dbf5f4e7adf8f36c3063-52d8c2a2c2d0934dbed6",
+              "file": "api/access-control.api.spec.ts",
+              "line": 14,
+              "column": 5
+            },
+            {
+              "title": "GET /reports/total-sales-of-years rejects a customer with 403",
+              "ok": true,
+              "tags": [
+                "regression",
+                "api",
+                "security"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 2275,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:24.221Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "dbf5f4e7adf8f36c3063-0166c243567a0de8b1ef",
+              "file": "api/access-control.api.spec.ts",
+              "line": 20,
+              "column": 5
+            },
+            {
+              "title": "GET /reports/top10-purchased-products rejects an anonymous caller with 401",
+              "ok": true,
+              "tags": [
+                "smoke",
+                "api",
+                "security"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 526,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:25.188Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "dbf5f4e7adf8f36c3063-e07550e161a163a6d7a6",
+              "file": "api/access-control.api.spec.ts",
+              "line": 14,
+              "column": 5
+            },
+            {
+              "title": "GET /reports/top10-purchased-products rejects a customer with 403",
+              "ok": true,
+              "tags": [
+                "regression",
+                "api",
+                "security"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 2008,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:25.774Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "dbf5f4e7adf8f36c3063-328cd803d6ca38ce9a13",
+              "file": "api/access-control.api.spec.ts",
+              "line": 20,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "api\\auth.api.spec.ts",
+      "file": "api/auth.api.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "API - Registration",
+          "file": "api/auth.api.spec.ts",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "registers a new user",
+              "ok": true,
+              "tags": [
+                "smoke",
+                "api",
+                "auth"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 813,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:25.802Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1880dd47a9b883be6a63-35855a94e4d527b977ee",
+              "file": "api/auth.api.spec.ts",
+              "line": 5,
+              "column": 3
+            },
+            {
+              "title": "rejects a duplicate email with 409",
+              "ok": true,
+              "tags": [
+                "regression",
+                "api",
+                "auth"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 1430,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:26.749Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1880dd47a9b883be6a63-fd63bcaeb0777702d4a0",
+              "file": "api/auth.api.spec.ts",
+              "line": 21,
+              "column": 3
+            },
+            {
+              "title": "rejects a weak password with 422 and explains every failed rule",
+              "ok": true,
+              "tags": [
+                "regression",
+                "api",
+                "auth"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 563,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:26.739Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1880dd47a9b883be6a63-5797d8ed56f40a853c57",
+              "file": "api/auth.api.spec.ts",
+              "line": 28,
+              "column": 3
+            },
+            {
+              "title": "rejects registration when first_name is missing",
+              "ok": true,
+              "tags": [
+                "regression",
+                "api",
+                "auth"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 671,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:26.772Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1880dd47a9b883be6a63-7c98aec6cab1fcd12fad",
+              "file": "api/auth.api.spec.ts",
+              "line": 38,
+              "column": 5
+            },
+            {
+              "title": "rejects registration when last_name is missing",
+              "ok": true,
+              "tags": [
+                "regression",
+                "api",
+                "auth"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 685,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:27.345Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1880dd47a9b883be6a63-88f3fa6062d177c11eb1",
+              "file": "api/auth.api.spec.ts",
+              "line": 38,
+              "column": 5
+            },
+            {
+              "title": "rejects registration when email is missing",
+              "ok": true,
+              "tags": [
+                "regression",
+                "api",
+                "auth"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 715,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:27.508Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1880dd47a9b883be6a63-930c9eadd2ad71dce58a",
+              "file": "api/auth.api.spec.ts",
+              "line": 38,
+              "column": 5
+            },
+            {
+              "title": "rejects registration when password is missing",
+              "ok": true,
+              "tags": [
+                "regression",
+                "api",
+                "auth"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 568,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:27.838Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1880dd47a9b883be6a63-a576c0e3fef28118e357",
+              "file": "api/auth.api.spec.ts",
+              "line": 38,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "API - Login and session",
+          "file": "api/auth.api.spec.ts",
+          "line": 50,
+          "column": 6,
+          "specs": [
+            {
+              "title": "logs in with valid credentials and returns a bearer token",
+              "ok": true,
+              "tags": [
+                "smoke",
+                "api",
+                "auth"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1343,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:28.095Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1880dd47a9b883be6a63-b5c79668b5d562cd3659",
+              "file": "api/auth.api.spec.ts",
+              "line": 51,
+              "column": 3
+            },
+            {
+              "title": "rejects a wrong password with 401",
+              "ok": true,
+              "tags": [
+                "regression",
+                "api",
+                "auth"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 1369,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:28.245Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1880dd47a9b883be6a63-efdf37aa49baff2c8edc",
+              "file": "api/auth.api.spec.ts",
+              "line": 61,
+              "column": 3
+            },
+            {
+              "title": "rejects an unknown user with 401",
+              "ok": true,
+              "tags": [
+                "regression",
+                "api",
+                "auth"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 549,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:28.257Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1880dd47a9b883be6a63-c5dc0582e6c50c87988f",
+              "file": "api/auth.api.spec.ts",
+              "line": 67,
+              "column": 3
+            },
+            {
+              "title": "profile endpoint requires a token",
+              "ok": true,
+              "tags": [
+                "smoke",
+                "api",
+                "auth"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 506,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:28.436Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1880dd47a9b883be6a63-d0e1a1b52d084c9d7f5c",
+              "file": "api/auth.api.spec.ts",
+              "line": 73,
+              "column": 3
+            },
+            {
+              "title": "profile endpoint returns the logged-in user",
+              "ok": true,
+              "tags": [
+                "smoke",
+                "api",
+                "auth"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 1807,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:28.843Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1880dd47a9b883be6a63-948bac1c8573fd7f4798",
+              "file": "api/auth.api.spec.ts",
+              "line": 79,
+              "column": 3
+            },
+            {
+              "title": "profile endpoint rejects a tampered token",
+              "ok": true,
+              "tags": [
+                "regression",
+                "api",
+                "auth"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 1850,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:28.970Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1880dd47a9b883be6a63-f161bab241e6cef25686",
+              "file": "api/auth.api.spec.ts",
+              "line": 88,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "api\\cart.api.spec.ts",
+      "file": "api/cart.api.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "API - Cart",
+          "file": "api/cart.api.spec.ts",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "creates an empty cart",
+              "ok": true,
+              "tags": [
+                "smoke",
+                "api",
+                "cart"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 567,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:29.482Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8fa8429308a706575046-7c3cf527cf941233dad1",
+              "file": "api/cart.api.spec.ts",
+              "line": 5,
+              "column": 3
+            },
+            {
+              "title": "adds a product and shows it in the cart",
+              "ok": true,
+              "tags": [
+                "smoke",
+                "api",
+                "cart"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 2528,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:29.657Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8fa8429308a706575046-beb6638396df3893fb94",
+              "file": "api/cart.api.spec.ts",
+              "line": 12,
+              "column": 3
+            },
+            {
+              "title": "updates the quantity of an item",
+              "ok": true,
+              "tags": [
+                "regression",
+                "api",
+                "cart"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3005,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:30.074Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8fa8429308a706575046-fafeab850cfa7ca7a617",
+              "file": "api/cart.api.spec.ts",
+              "line": 21,
+              "column": 3
+            },
+            {
+              "title": "removes a product from the cart",
+              "ok": true,
+              "tags": [
+                "regression",
+                "api",
+                "cart"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 2875,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:30.679Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8fa8429308a706575046-0b66b329ff782adc8556",
+              "file": "api/cart.api.spec.ts",
+              "line": 31,
+              "column": 3
+            },
+            {
+              "title": "carts are isolated from each other",
+              "ok": true,
+              "tags": [
+                "regression",
+                "api",
+                "cart"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 3028,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:30.845Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8fa8429308a706575046-cb295bcc0e48a71f9c26",
+              "file": "api/cart.api.spec.ts",
+              "line": 41,
+              "column": 3
+            },
+            {
+              "title": "rejects quantity 0 with 422",
+              "ok": true,
+              "tags": [
+                "regression",
+                "api",
+                "cart"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 2443,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:32.224Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8fa8429308a706575046-a761be0e7e2423bbfe07",
+              "file": "api/cart.api.spec.ts",
+              "line": 51,
+              "column": 5
+            },
+            {
+              "title": "rejects quantity -1 with 422",
+              "ok": true,
+              "tags": [
+                "regression",
+                "api",
+                "cart"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2447,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:33.099Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8fa8429308a706575046-5348fe9a5bd98b0a1c22",
+              "file": "api/cart.api.spec.ts",
+              "line": 51,
+              "column": 5
+            },
+            {
+              "title": "rejects an unknown product with 422",
+              "ok": true,
+              "tags": [
+                "regression",
+                "api",
+                "cart"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 2535,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:33.573Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8fa8429308a706575046-066f3f375dde46641f04",
+              "file": "api/cart.api.spec.ts",
+              "line": 59,
+              "column": 3
+            },
+            {
+              "title": "returns 404 when adding to an unknown cart",
+              "ok": true,
+              "tags": [
+                "regression",
+                "api",
+                "cart"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 1509,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:33.892Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8fa8429308a706575046-68a60c23e389b8cb6bd9",
+              "file": "api/cart.api.spec.ts",
+              "line": 66,
+              "column": 3
+            },
+            {
+              "title": "returns 404 when reading an unknown cart",
+              "ok": true,
+              "tags": [
+                "regression",
+                "api",
+                "cart"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 471,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:34.683Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8fa8429308a706575046-b04aefe02b01a5c103a2",
+              "file": "api/cart.api.spec.ts",
+              "line": 72,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "api\\checkout.api.spec.ts",
+      "file": "api/checkout.api.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "API - Checkout (invoices)",
+          "file": "api/checkout.api.spec.ts",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "places an order with cash on delivery",
+              "ok": true,
+              "tags": [
+                "smoke",
+                "api",
+                "checkout"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 3727,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:35.174Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d66a819d973dd2106759-efbe70d941542854fb92",
+              "file": "api/checkout.api.spec.ts",
+              "line": 5,
+              "column": 3
+            },
+            {
+              "title": "total equals the price the customer pays x quantity",
+              "ok": true,
+              "tags": [
+                "regression",
+                "api",
+                "checkout"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 4210,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:35.421Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d66a819d973dd2106759-a988523d0988f86818fa",
+              "file": "api/checkout.api.spec.ts",
+              "line": 14,
+              "column": 3
+            },
+            {
+              "title": "a new order starts as AWAITING_FULFILLMENT and is retrievable",
+              "ok": true,
+              "tags": [
+                "regression",
+                "api",
+                "checkout"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4693,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:35.571Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d66a819d973dd2106759-93802e370ec546724c5a",
+              "file": "api/checkout.api.spec.ts",
+              "line": 22,
+              "column": 3
+            },
+            {
+              "title": "the order appears in the user order list",
+              "ok": true,
+              "tags": [
+                "regression",
+                "api",
+                "checkout"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 4741,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:36.132Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d66a819d973dd2106759-778f55498fb8d4ce3ab8",
+              "file": "api/checkout.api.spec.ts",
+              "line": 33,
+              "column": 3
+            },
+            {
+              "title": "requires a token to place an order",
+              "ok": true,
+              "tags": [
+                "smoke",
+                "api",
+                "checkout"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 2319,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:38.913Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d66a819d973dd2106759-2aa82fb236e5ba7989ea",
+              "file": "api/checkout.api.spec.ts",
+              "line": 42,
+              "column": 3
+            },
+            {
+              "title": "an order cannot be read without a token",
+              "ok": true,
+              "tags": [
+                "regression",
+                "api",
+                "checkout",
+                "security"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 4954,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:39.643Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d66a819d973dd2106759-993943a9a86bac66b931",
+              "file": "api/checkout.api.spec.ts",
+              "line": 48,
+              "column": 3
+            },
+            {
+              "title": "an eco-friendly product is discounted by 5% on the invoice",
+              "ok": true,
+              "tags": [
+                "regression",
+                "api",
+                "checkout",
+                "pricing"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4327,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:40.278Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d66a819d973dd2106759-5218bbe4851ee9d49054",
+              "file": "api/checkout.api.spec.ts",
+              "line": 57,
+              "column": 3
+            },
+            {
+              "title": "a regular product is charged its list price",
+              "ok": true,
+              "tags": [
+                "regression",
+                "api",
+                "checkout",
+                "pricing"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 3771,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:40.888Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d66a819d973dd2106759-445d433d71e38e667fb3",
+              "file": "api/checkout.api.spec.ts",
+              "line": 66,
+              "column": 3
+            },
+            {
+              "title": "accepts payment by cash-on-delivery",
+              "ok": true,
+              "tags": [
+                "regression",
+                "api",
+                "checkout"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 4298,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:41.244Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d66a819d973dd2106759-b12a6f5dea59f096796d",
+              "file": "api/checkout.api.spec.ts",
+              "line": 80,
+              "column": 5
+            },
+            {
+              "title": "accepts payment by bank-transfer",
+              "ok": true,
+              "tags": [
+                "regression",
+                "api",
+                "checkout"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 4367,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:44.622Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d66a819d973dd2106759-8db75692da8cd1d10684",
+              "file": "api/checkout.api.spec.ts",
+              "line": 80,
+              "column": 5
+            },
+            {
+              "title": "accepts payment by credit-card",
+              "ok": true,
+              "tags": [
+                "regression",
+                "api",
+                "checkout"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4332,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:44.628Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d66a819d973dd2106759-739c7fe9506983c46e2f",
+              "file": "api/checkout.api.spec.ts",
+              "line": 80,
+              "column": 5
+            },
+            {
+              "title": "rejects an unknown payment method with 422",
+              "ok": true,
+              "tags": [
+                "regression",
+                "api",
+                "checkout"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 3847,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:44.685Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d66a819d973dd2106759-c8136aa5377cf2b4e260",
+              "file": "api/checkout.api.spec.ts",
+              "line": 90,
+              "column": 3
+            },
+            {
+              "title": "rejects a gift card with a malformed number with 422",
+              "ok": true,
+              "tags": [
+                "regression",
+                "api",
+                "checkout"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 3750,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:45.561Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d66a819d973dd2106759-7b86ae727db8326bed84",
+              "file": "api/checkout.api.spec.ts",
+              "line": 100,
+              "column": 3
+            },
+            {
+              "title": "rejects an order without billing_street",
+              "ok": true,
+              "tags": [
+                "regression",
+                "api",
+                "checkout"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 4266,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:48.561Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d66a819d973dd2106759-cfc7e8bcd4e3c011fd43",
+              "file": "api/checkout.api.spec.ts",
+              "line": 115,
+              "column": 5
+            },
+            {
+              "title": "rejects an order without billing_city",
+              "ok": true,
+              "tags": [
+                "regression",
+                "api",
+                "checkout"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4255,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:48.989Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d66a819d973dd2106759-67cf6cdf16292e6fcb1f",
+              "file": "api/checkout.api.spec.ts",
+              "line": 115,
+              "column": 5
+            },
+            {
+              "title": "rejects an order without billing_country",
+              "ok": true,
+              "tags": [
+                "regression",
+                "api",
+                "checkout"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 4281,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:49.018Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d66a819d973dd2106759-c4a3fd140b8b3d342c0d",
+              "file": "api/checkout.api.spec.ts",
+              "line": 115,
+              "column": 5
+            },
+            {
+              "title": "rejects an address that does not match the country",
+              "ok": true,
+              "tags": [
+                "regression",
+                "api",
+                "checkout"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 4172,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:49.335Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d66a819d973dd2106759-2dec42f7525204b81206",
+              "file": "api/checkout.api.spec.ts",
+              "line": 126,
+              "column": 3
+            },
+            {
+              "title": "returns 404 for an unknown cart",
+              "ok": true,
+              "tags": [
+                "regression",
+                "api",
+                "checkout"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 2357,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:52.846Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d66a819d973dd2106759-3ed7a1eb2b7571e00ebd",
+              "file": "api/checkout.api.spec.ts",
+              "line": 136,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "api\\favorites.api.spec.ts",
+      "file": "api/favorites.api.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "API - Favorites",
+          "file": "api/favorites.api.spec.ts",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "requires a token to list favorites",
+              "ok": true,
+              "tags": [
+                "regression",
+                "api",
+                "favorites"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 467,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:53.262Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a057c972f4a8bfe0e93-7b55477d9294aa6d4744",
+              "file": "api/favorites.api.spec.ts",
+              "line": 5,
+              "column": 3
+            },
+            {
+              "title": "adds a favorite and lists it",
+              "ok": true,
+              "tags": [
+                "smoke",
+                "api",
+                "favorites"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 3359,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:53.316Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a057c972f4a8bfe0e93-681f9a32c5af0eed2782",
+              "file": "api/favorites.api.spec.ts",
+              "line": 11,
+              "column": 3
+            },
+            {
+              "title": "rejects adding the same favorite twice with 409",
+              "ok": true,
+              "tags": [
+                "regression",
+                "api",
+                "favorites"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 3363,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:53.532Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a057c972f4a8bfe0e93-eab7cfd234d90ba3afb9",
+              "file": "api/favorites.api.spec.ts",
+              "line": 20,
+              "column": 3
+            },
+            {
+              "title": "removes a favorite",
+              "ok": true,
+              "tags": [
+                "regression",
+                "api",
+                "favorites"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3781,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:53.738Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a057c972f4a8bfe0e93-b866c4aaffa042e7a5fe",
+              "file": "api/favorites.api.spec.ts",
+              "line": 28,
+              "column": 3
+            },
+            {
+              "title": "favorites are private to each user",
+              "ok": true,
+              "tags": [
+                "regression",
+                "api",
+                "favorites",
+                "security"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 4495,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:55.225Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a057c972f4a8bfe0e93-b720205f4963319ff0a4",
+              "file": "api/favorites.api.spec.ts",
+              "line": 38,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "api\\known-defects.api.spec.ts",
+      "file": "api/known-defects.api.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Known defects (candidate IRs)",
+          "file": "api/known-defects.api.spec.ts",
+          "line": 14,
+          "column": 6,
+          "specs": [
+            {
+              "title": "DEF-1: out-of-stock product can be added to a cart",
+              "ok": true,
+              "tags": [
+                "api",
+                "cart",
+                "known-defect"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "fail",
+                      "description": "Candidate defect: API accepts out-of-stock products; only the UI disables the button",
+                      "location": {
+                        "file": "D:\\nosave\\Playwirght\\tests\\api\\known-defects.api.spec.ts",
+                        "line": 16,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "failed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "failed",
+                      "duration": 1516,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m400\u001b[39m\nReceived:    \u001b[31m200\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m400\u001b[39m\nReceived:    \u001b[31m200\u001b[39m\n    at D:\\nosave\\Playwirght\\tests\\api\\known-defects.api.spec.ts:20:31",
+                        "location": {
+                          "file": "D:\\nosave\\Playwirght\\tests\\api\\known-defects.api.spec.ts",
+                          "column": 31,
+                          "line": 20
+                        },
+                        "snippet": "  18 |     const response = await cartsApi.addItem(emptyCartId, outOfStockProduct.id, 1);\n  19 |\n> 20 |     expect(response.status()).toBeGreaterThanOrEqual(400);\n     |                               ^\n  21 |   });\n  22 |\n  23 |   test('DEF-2: out-of-stock product can be checked out', { tag: ['@api', '@checkout', '@known-defect'] }, async ({ cartsApi, invoicesApi, authToken, emptyCartId, outOfStockProduct, buildInvoice }) => {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\nosave\\Playwirght\\tests\\api\\known-defects.api.spec.ts",
+                            "column": 31,
+                            "line": 20
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m400\u001b[39m\nReceived:    \u001b[31m200\u001b[39m\n\n  18 |     const response = await cartsApi.addItem(emptyCartId, outOfStockProduct.id, 1);\n  19 |\n> 20 |     expect(response.status()).toBeGreaterThanOrEqual(400);\n     |                               ^\n  21 |   });\n  22 |\n  23 |   test('DEF-2: out-of-stock product can be checked out', { tag: ['@api', '@checkout', '@known-defect'] }, async ({ cartsApi, invoicesApi, authToken, emptyCartId, outOfStockProduct, buildInvoice }) => {\n    at D:\\nosave\\Playwirght\\tests\\api\\known-defects.api.spec.ts:20:31"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:56.698Z",
+                      "annotations": [
+                        {
+                          "type": "fail",
+                          "description": "Candidate defect: API accepts out-of-stock products; only the UI disables the button",
+                          "location": {
+                            "file": "D:\\nosave\\Playwirght\\tests\\api\\known-defects.api.spec.ts",
+                            "line": 16,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\nosave\\Playwirght\\test-results\\known-defects.api-Known-de-4aa52-duct-can-be-added-to-a-cart-api\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\nosave\\Playwirght\\tests\\api\\known-defects.api.spec.ts",
+                        "column": 31,
+                        "line": 20
+                      }
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "34b8d52e5ea8345b55e3-e493471fd4d3eba3fb24",
+              "file": "api/known-defects.api.spec.ts",
+              "line": 15,
+              "column": 3
+            },
+            {
+              "title": "DEF-2: out-of-stock product can be checked out",
+              "ok": true,
+              "tags": [
+                "api",
+                "checkout",
+                "known-defect"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "fail",
+                      "description": "Candidate defect: an order can be placed for a product that is out of stock",
+                      "location": {
+                        "file": "D:\\nosave\\Playwirght\\tests\\api\\known-defects.api.spec.ts",
+                        "line": 24,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "failed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 3789,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m400\u001b[39m\nReceived:    \u001b[31m201\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m400\u001b[39m\nReceived:    \u001b[31m201\u001b[39m\n    at D:\\nosave\\Playwirght\\tests\\api\\known-defects.api.spec.ts:29:31",
+                        "location": {
+                          "file": "D:\\nosave\\Playwirght\\tests\\api\\known-defects.api.spec.ts",
+                          "column": 31,
+                          "line": 29
+                        },
+                        "snippet": "  27 |     const response = await invoicesApi.create(buildInvoice(emptyCartId), authToken);\n  28 |\n> 29 |     expect(response.status()).toBeGreaterThanOrEqual(400);\n     |                               ^\n  30 |   });\n  31 |\n  32 |   test('DEF-3: an empty cart can be checked out', { tag: ['@api', '@checkout', '@known-defect'] }, async ({ invoicesApi, authToken, emptyCartId, buildInvoice }) => {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\nosave\\Playwirght\\tests\\api\\known-defects.api.spec.ts",
+                            "column": 31,
+                            "line": 29
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m400\u001b[39m\nReceived:    \u001b[31m201\u001b[39m\n\n  27 |     const response = await invoicesApi.create(buildInvoice(emptyCartId), authToken);\n  28 |\n> 29 |     expect(response.status()).toBeGreaterThanOrEqual(400);\n     |                               ^\n  30 |   });\n  31 |\n  32 |   test('DEF-3: an empty cart can be checked out', { tag: ['@api', '@checkout', '@known-defect'] }, async ({ invoicesApi, authToken, emptyCartId, buildInvoice }) => {\n    at D:\\nosave\\Playwirght\\tests\\api\\known-defects.api.spec.ts:29:31"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:56.915Z",
+                      "annotations": [
+                        {
+                          "type": "fail",
+                          "description": "Candidate defect: an order can be placed for a product that is out of stock",
+                          "location": {
+                            "file": "D:\\nosave\\Playwirght\\tests\\api\\known-defects.api.spec.ts",
+                            "line": 24,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\nosave\\Playwirght\\test-results\\known-defects.api-Known-de-dc741--product-can-be-checked-out-api\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\nosave\\Playwirght\\tests\\api\\known-defects.api.spec.ts",
+                        "column": 31,
+                        "line": 29
+                      }
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "34b8d52e5ea8345b55e3-f759fcf5573d8907c078",
+              "file": "api/known-defects.api.spec.ts",
+              "line": 23,
+              "column": 3
+            },
+            {
+              "title": "DEF-3: an empty cart can be checked out",
+              "ok": true,
+              "tags": [
+                "api",
+                "checkout",
+                "known-defect"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "fail",
+                      "description": "Candidate defect: an order with total 0 is created from an empty cart",
+                      "location": {
+                        "file": "D:\\nosave\\Playwirght\\tests\\api\\known-defects.api.spec.ts",
+                        "line": 33,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "failed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 2884,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m422\u001b[39m\nReceived: \u001b[31m201\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m422\u001b[39m\nReceived: \u001b[31m201\u001b[39m\n    at D:\\nosave\\Playwirght\\tests\\api\\known-defects.api.spec.ts:37:31",
+                        "location": {
+                          "file": "D:\\nosave\\Playwirght\\tests\\api\\known-defects.api.spec.ts",
+                          "column": 31,
+                          "line": 37
+                        },
+                        "snippet": "  35 |     const response = await invoicesApi.create(buildInvoice(emptyCartId), authToken);\n  36 |\n> 37 |     expect(response.status()).toBe(422);\n     |                               ^\n  38 |   });\n  39 |\n  40 |   test('DEF-4: the same cart can be turned into two orders', { tag: ['@api', '@checkout', '@known-defect'] }, async ({ invoicesApi, authToken, cartWithProduct, buildInvoice }) => {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\nosave\\Playwirght\\tests\\api\\known-defects.api.spec.ts",
+                            "column": 31,
+                            "line": 37
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m422\u001b[39m\nReceived: \u001b[31m201\u001b[39m\n\n  35 |     const response = await invoicesApi.create(buildInvoice(emptyCartId), authToken);\n  36 |\n> 37 |     expect(response.status()).toBe(422);\n     |                               ^\n  38 |   });\n  39 |\n  40 |   test('DEF-4: the same cart can be turned into two orders', { tag: ['@api', '@checkout', '@known-defect'] }, async ({ invoicesApi, authToken, cartWithProduct, buildInvoice }) => {\n    at D:\\nosave\\Playwirght\\tests\\api\\known-defects.api.spec.ts:37:31"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:57.545Z",
+                      "annotations": [
+                        {
+                          "type": "fail",
+                          "description": "Candidate defect: an order with total 0 is created from an empty cart",
+                          "location": {
+                            "file": "D:\\nosave\\Playwirght\\tests\\api\\known-defects.api.spec.ts",
+                            "line": 33,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\nosave\\Playwirght\\test-results\\known-defects.api-Known-de-a4a02-pty-cart-can-be-checked-out-api\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\nosave\\Playwirght\\tests\\api\\known-defects.api.spec.ts",
+                        "column": 31,
+                        "line": 37
+                      }
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "34b8d52e5ea8345b55e3-fcc6fc3762887e87b7d8",
+              "file": "api/known-defects.api.spec.ts",
+              "line": 32,
+              "column": 3
+            },
+            {
+              "title": "DEF-4: the same cart can be turned into two orders",
+              "ok": true,
+              "tags": [
+                "api",
+                "checkout",
+                "known-defect"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "fail",
+                      "description": "Candidate defect: a cart is not consumed by checkout, so it can be invoiced twice",
+                      "location": {
+                        "file": "D:\\nosave\\Playwirght\\tests\\api\\known-defects.api.spec.ts",
+                        "line": 41,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "failed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "failed",
+                      "duration": 5108,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m400\u001b[39m\nReceived:    \u001b[31m201\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m400\u001b[39m\nReceived:    \u001b[31m201\u001b[39m\n    at D:\\nosave\\Playwirght\\tests\\api\\known-defects.api.spec.ts:47:29",
+                        "location": {
+                          "file": "D:\\nosave\\Playwirght\\tests\\api\\known-defects.api.spec.ts",
+                          "column": 29,
+                          "line": 47
+                        },
+                        "snippet": "  45 |     const second = await invoicesApi.create(buildInvoice(cartWithProduct.cartId), authToken);\n  46 |\n> 47 |     expect(second.status()).toBeGreaterThanOrEqual(400);\n     |                             ^\n  48 |   });\n  49 |\n  50 |   test('DEF-5: credit card without details returns 422, not a server error', { tag: ['@api', '@checkout', '@known-defect'] }, async ({ invoicesApi, authToken, cartWithProduct, buildInvoice }) => {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\nosave\\Playwirght\\tests\\api\\known-defects.api.spec.ts",
+                            "column": 29,
+                            "line": 47
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m400\u001b[39m\nReceived:    \u001b[31m201\u001b[39m\n\n  45 |     const second = await invoicesApi.create(buildInvoice(cartWithProduct.cartId), authToken);\n  46 |\n> 47 |     expect(second.status()).toBeGreaterThanOrEqual(400);\n     |                             ^\n  48 |   });\n  49 |\n  50 |   test('DEF-5: credit card without details returns 422, not a server error', { tag: ['@api', '@checkout', '@known-defect'] }, async ({ invoicesApi, authToken, cartWithProduct, buildInvoice }) => {\n    at D:\\nosave\\Playwirght\\tests\\api\\known-defects.api.spec.ts:47:29"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:58.249Z",
+                      "annotations": [
+                        {
+                          "type": "fail",
+                          "description": "Candidate defect: a cart is not consumed by checkout, so it can be invoiced twice",
+                          "location": {
+                            "file": "D:\\nosave\\Playwirght\\tests\\api\\known-defects.api.spec.ts",
+                            "line": 41,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\nosave\\Playwirght\\test-results\\known-defects.api-Known-de-58503-n-be-turned-into-two-orders-api\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\nosave\\Playwirght\\tests\\api\\known-defects.api.spec.ts",
+                        "column": 29,
+                        "line": 47
+                      }
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "34b8d52e5ea8345b55e3-0f0efcadb651921a2167",
+              "file": "api/known-defects.api.spec.ts",
+              "line": 40,
+              "column": 3
+            },
+            {
+              "title": "DEF-5: credit card without details returns 422, not a server error",
+              "ok": true,
+              "tags": [
+                "api",
+                "checkout",
+                "known-defect"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "fail",
+                      "description": "Candidate defect: client input error produces HTTP 500 \"Something went wrong\"",
+                      "location": {
+                        "file": "D:\\nosave\\Playwirght\\tests\\api\\known-defects.api.spec.ts",
+                        "line": 51,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "failed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "failed",
+                      "duration": 4070,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m422\u001b[39m\nReceived: \u001b[31m500\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m422\u001b[39m\nReceived: \u001b[31m500\u001b[39m\n    at D:\\nosave\\Playwirght\\tests\\api\\known-defects.api.spec.ts:58:31",
+                        "location": {
+                          "file": "D:\\nosave\\Playwirght\\tests\\api\\known-defects.api.spec.ts",
+                          "column": 31,
+                          "line": 58
+                        },
+                        "snippet": "  56 |     );\n  57 |\n> 58 |     expect(response.status()).toBe(422);\n     |                               ^\n  59 |   });\n  60 |\n  61 |   // Spec-versus-implementation mismatch: the OpenAPI document lists these as required."
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\nosave\\Playwirght\\tests\\api\\known-defects.api.spec.ts",
+                            "column": 31,
+                            "line": 58
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m422\u001b[39m\nReceived: \u001b[31m500\u001b[39m\n\n  56 |     );\n  57 |\n> 58 |     expect(response.status()).toBe(422);\n     |                               ^\n  59 |   });\n  60 |\n  61 |   // Spec-versus-implementation mismatch: the OpenAPI document lists these as required.\n    at D:\\nosave\\Playwirght\\tests\\api\\known-defects.api.spec.ts:58:31"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:11:59.739Z",
+                      "annotations": [
+                        {
+                          "type": "fail",
+                          "description": "Candidate defect: client input error produces HTTP 500 \"Something went wrong\"",
+                          "location": {
+                            "file": "D:\\nosave\\Playwirght\\tests\\api\\known-defects.api.spec.ts",
+                            "line": 51,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\nosave\\Playwirght\\test-results\\known-defects.api-Known-de-6f712-urns-422-not-a-server-error-api\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\nosave\\Playwirght\\tests\\api\\known-defects.api.spec.ts",
+                        "column": 31,
+                        "line": 58
+                      }
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "34b8d52e5ea8345b55e3-1c1547565f7027ba6082",
+              "file": "api/known-defects.api.spec.ts",
+              "line": 50,
+              "column": 3
+            },
+            {
+              "title": "DEF-6: billing_state is required by the spec but not enforced",
+              "ok": true,
+              "tags": [
+                "api",
+                "checkout",
+                "known-defect"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "fail",
+                      "description": "Candidate defect: spec says billing_state is required, API accepts the order without it",
+                      "location": {
+                        "file": "D:\\nosave\\Playwirght\\tests\\api\\known-defects.api.spec.ts",
+                        "line": 64,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "failed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 4702,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m422\u001b[39m\nReceived: \u001b[31m201\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m422\u001b[39m\nReceived: \u001b[31m201\u001b[39m\n    at D:\\nosave\\Playwirght\\tests\\api\\known-defects.api.spec.ts:70:33",
+                        "location": {
+                          "file": "D:\\nosave\\Playwirght\\tests\\api\\known-defects.api.spec.ts",
+                          "column": 33,
+                          "line": 70
+                        },
+                        "snippet": "  68 |       const response = await invoicesApi.create(invoice, authToken);\n  69 |\n> 70 |       expect(response.status()).toBe(422);\n     |                                 ^\n  71 |     });\n  72 |   }\n  73 | });"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\nosave\\Playwirght\\tests\\api\\known-defects.api.spec.ts",
+                            "column": 33,
+                            "line": 70
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m422\u001b[39m\nReceived: \u001b[31m201\u001b[39m\n\n  68 |       const response = await invoicesApi.create(invoice, authToken);\n  69 |\n> 70 |       expect(response.status()).toBe(422);\n     |                                 ^\n  71 |     });\n  72 |   }\n  73 | });\n    at D:\\nosave\\Playwirght\\tests\\api\\known-defects.api.spec.ts:70:33"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:12:00.475Z",
+                      "annotations": [
+                        {
+                          "type": "fail",
+                          "description": "Candidate defect: spec says billing_state is required, API accepts the order without it",
+                          "location": {
+                            "file": "D:\\nosave\\Playwirght\\tests\\api\\known-defects.api.spec.ts",
+                            "line": 64,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\nosave\\Playwirght\\test-results\\known-defects.api-Known-de-aca83-y-the-spec-but-not-enforced-api\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\nosave\\Playwirght\\tests\\api\\known-defects.api.spec.ts",
+                        "column": 33,
+                        "line": 70
+                      }
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "34b8d52e5ea8345b55e3-ba31b96fe4623deac3d9",
+              "file": "api/known-defects.api.spec.ts",
+              "line": 63,
+              "column": 5
+            },
+            {
+              "title": "DEF-6: billing_postal_code is required by the spec but not enforced",
+              "ok": true,
+              "tags": [
+                "api",
+                "checkout",
+                "known-defect"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "fail",
+                      "description": "Candidate defect: spec says billing_postal_code is required, API accepts the order without it",
+                      "location": {
+                        "file": "D:\\nosave\\Playwirght\\tests\\api\\known-defects.api.spec.ts",
+                        "line": 64,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "failed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 4820,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m422\u001b[39m\nReceived: \u001b[31m201\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m422\u001b[39m\nReceived: \u001b[31m201\u001b[39m\n    at D:\\nosave\\Playwirght\\tests\\api\\known-defects.api.spec.ts:70:33",
+                        "location": {
+                          "file": "D:\\nosave\\Playwirght\\tests\\api\\known-defects.api.spec.ts",
+                          "column": 33,
+                          "line": 70
+                        },
+                        "snippet": "  68 |       const response = await invoicesApi.create(invoice, authToken);\n  69 |\n> 70 |       expect(response.status()).toBe(422);\n     |                                 ^\n  71 |     });\n  72 |   }\n  73 | });"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\nosave\\Playwirght\\tests\\api\\known-defects.api.spec.ts",
+                            "column": 33,
+                            "line": 70
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m422\u001b[39m\nReceived: \u001b[31m201\u001b[39m\n\n  68 |       const response = await invoicesApi.create(invoice, authToken);\n  69 |\n> 70 |       expect(response.status()).toBe(422);\n     |                                 ^\n  71 |     });\n  72 |   }\n  73 | });\n    at D:\\nosave\\Playwirght\\tests\\api\\known-defects.api.spec.ts:70:33"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:12:00.729Z",
+                      "annotations": [
+                        {
+                          "type": "fail",
+                          "description": "Candidate defect: spec says billing_postal_code is required, API accepts the order without it",
+                          "location": {
+                            "file": "D:\\nosave\\Playwirght\\tests\\api\\known-defects.api.spec.ts",
+                            "line": 64,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\nosave\\Playwirght\\test-results\\known-defects.api-Known-de-ffa3d-y-the-spec-but-not-enforced-api\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\nosave\\Playwirght\\tests\\api\\known-defects.api.spec.ts",
+                        "column": 33,
+                        "line": 70
+                      }
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "34b8d52e5ea8345b55e3-a7ac6eee3c7c370864af",
+              "file": "api/known-defects.api.spec.ts",
+              "line": 63,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "api\\products.api.spec.ts",
+      "file": "api/products.api.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "API - Product catalog",
+          "file": "api/products.api.spec.ts",
+          "line": 7,
+          "column": 6,
+          "specs": [
+            {
+              "title": "lists products with pagination metadata",
+              "ok": true,
+              "tags": [
+                "smoke",
+                "api",
+                "catalog"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 555,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:12:03.390Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "18b23f8e2707fc53e8e2-f0f0a0b5ad6e85c71d3b",
+              "file": "api/products.api.spec.ts",
+              "line": 8,
+              "column": 3
+            },
+            {
+              "title": "every product has the expected shape",
+              "ok": true,
+              "tags": [
+                "regression",
+                "api",
+                "catalog"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 499,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:12:03.846Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "18b23f8e2707fc53e8e2-7b86ec74c595f6ea940c",
+              "file": "api/products.api.spec.ts",
+              "line": 20,
+              "column": 3
+            },
+            {
+              "title": "page 2 returns different products than page 1",
+              "ok": true,
+              "tags": [
+                "regression",
+                "api",
+                "catalog"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 1166,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:12:03.961Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "18b23f8e2707fc53e8e2-5ae4827f8d7f87a88ebf",
+              "file": "api/products.api.spec.ts",
+              "line": 36,
+              "column": 3
+            },
+            {
+              "title": "price filter returns only products inside the range",
+              "ok": true,
+              "tags": [
+                "regression",
+                "api",
+                "catalog"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 592,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:12:04.364Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "18b23f8e2707fc53e8e2-6a1607be3ced5adcb464",
+              "file": "api/products.api.spec.ts",
+              "line": 45,
+              "column": 3
+            },
+            {
+              "title": "sorting by price ascending returns prices in order",
+              "ok": true,
+              "tags": [
+                "regression",
+                "api",
+                "catalog"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 513,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:12:04.981Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "18b23f8e2707fc53e8e2-a294592e0a1108566129",
+              "file": "api/products.api.spec.ts",
+              "line": 56,
+              "column": 3
+            },
+            {
+              "title": "gets a single product by id",
+              "ok": true,
+              "tags": [
+                "smoke",
+                "api",
+                "catalog"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 1114,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:12:05.159Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "18b23f8e2707fc53e8e2-59611082680e44f41938",
+              "file": "api/products.api.spec.ts",
+              "line": 63,
+              "column": 3
+            },
+            {
+              "title": "returns 404 for a product that does not exist",
+              "ok": true,
+              "tags": [
+                "regression",
+                "api",
+                "catalog"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 523,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:12:05.216Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "18b23f8e2707fc53e8e2-0bcc4680f95d0b52d67c",
+              "file": "api/products.api.spec.ts",
+              "line": 75,
+              "column": 3
+            },
+            {
+              "title": "search returns results for a known term",
+              "ok": true,
+              "tags": [
+                "regression",
+                "api",
+                "catalog"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 503,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:12:05.512Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "18b23f8e2707fc53e8e2-2507c2bfe842e397988d",
+              "file": "api/products.api.spec.ts",
+              "line": 81,
+              "column": 3
+            },
+            {
+              "title": "search with no match returns an empty list, not an error",
+              "ok": true,
+              "tags": [
+                "regression",
+                "api",
+                "catalog"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 510,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:12:05.581Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "18b23f8e2707fc53e8e2-800810bfca29925b810a",
+              "file": "api/products.api.spec.ts",
+              "line": 90,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ui\\auth.ui.spec.ts",
+      "file": "ui/auth.ui.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "UI - Authentication",
+          "file": "ui/auth.ui.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "a registered user can sign in through the login form",
+              "ok": true,
+              "tags": [
+                "smoke",
+                "ui",
+                "auth"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "ui-chromium",
+                  "projectName": "ui-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8284,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:12:08.381Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6d6d9ab81445391c32a9-21340d268845a5a20e5a",
+              "file": "ui/auth.ui.spec.ts",
+              "line": 4,
+              "column": 3
+            },
+            {
+              "title": "a user created through the API is already signed in (no login screen)",
+              "ok": true,
+              "tags": [
+                "smoke",
+                "ui",
+                "auth"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "ui-chromium",
+                  "projectName": "ui-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 6324,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:12:09.151Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6d6d9ab81445391c32a9-71042ca1909e5e6304b7",
+              "file": "ui/auth.ui.spec.ts",
+              "line": 11,
+              "column": 3
+            },
+            {
+              "title": "a visitor without a session is sent to the login page",
+              "ok": true,
+              "tags": [
+                "regression",
+                "ui",
+                "auth"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "ui-chromium",
+                  "projectName": "ui-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5905,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:12:09.361Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6d6d9ab81445391c32a9-1cd1e01fce4e1fcba0d7",
+              "file": "ui/auth.ui.spec.ts",
+              "line": 18,
+              "column": 3
+            },
+            {
+              "title": "a signed-in user can sign out",
+              "ok": true,
+              "tags": [
+                "regression",
+                "ui",
+                "auth"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "ui-chromium",
+                  "projectName": "ui-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 9056,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:12:09.738Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6d6d9ab81445391c32a9-1da0975637a7eea530f8",
+              "file": "ui/auth.ui.spec.ts",
+              "line": 24,
+              "column": 3
+            },
+            {
+              "title": "the login screen rejects a wrong password",
+              "ok": true,
+              "tags": [
+                "regression",
+                "ui",
+                "auth"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "ui-chromium",
+                  "projectName": "ui-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6129,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:12:19.989Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6d6d9ab81445391c32a9-918424f617be70a72e0b",
+              "file": "ui/auth.ui.spec.ts",
+              "line": 34,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ui\\cart-checkout.ui.spec.ts",
+      "file": "ui/cart-checkout.ui.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "UI - Cart",
+          "file": "ui/cart-checkout.ui.spec.ts",
+          "line": 6,
+          "column": 6,
+          "specs": [
+            {
+              "title": "a cart prepared through the API is shown in the UI",
+              "ok": true,
+              "tags": [
+                "smoke",
+                "ui",
+                "cart"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "ui-chromium",
+                  "projectName": "ui-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 7360,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:12:20.371Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "72a16c6dce9ae7554f24-03da0f82bc952ba1aede",
+              "file": "ui/cart-checkout.ui.spec.ts",
+              "line": 7,
+              "column": 3
+            },
+            {
+              "title": "cart total equals the price the customer pays",
+              "ok": true,
+              "tags": [
+                "regression",
+                "ui",
+                "cart"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "ui-chromium",
+                  "projectName": "ui-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5575,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:12:22.320Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "72a16c6dce9ae7554f24-040cd7f6aed5ea9dba7d",
+              "file": "ui/cart-checkout.ui.spec.ts",
+              "line": 14,
+              "column": 3
+            },
+            {
+              "title": "changing the quantity updates the line price and the total",
+              "ok": true,
+              "tags": [
+                "regression",
+                "ui",
+                "cart"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "ui-chromium",
+                  "projectName": "ui-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 7403,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:12:23.090Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "72a16c6dce9ae7554f24-d0050b4cd187a250e613",
+              "file": "ui/cart-checkout.ui.spec.ts",
+              "line": 20,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "UI - Checkout",
+          "file": "ui/cart-checkout.ui.spec.ts",
+          "line": 36,
+          "column": 6,
+          "specs": [
+            {
+              "title": "the app fills street, city and state from the postcode",
+              "ok": true,
+              "tags": [
+                "regression",
+                "ui",
+                "checkout"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "ui-chromium",
+                  "projectName": "ui-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 7702,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:12:26.149Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "72a16c6dce9ae7554f24-0cfc60296b68043b99f2",
+              "file": "ui/cart-checkout.ui.spec.ts",
+              "line": 37,
+              "column": 3
+            },
+            {
+              "title": "a signed-in user can place an order, and the API has it",
+              "ok": true,
+              "tags": [
+                "smoke",
+                "ui",
+                "e2e",
+                "checkout"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "ui-chromium",
+                  "projectName": "ui-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 8264,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:12:27.757Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "72a16c6dce9ae7554f24-c0b40a10a0c8e34d04eb",
+              "file": "ui/cart-checkout.ui.spec.ts",
+              "line": 49,
+              "column": 3
+            },
+            {
+              "title": "a placed order carries the cart total",
+              "ok": true,
+              "tags": [
+                "regression",
+                "ui",
+                "checkout"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "ui-chromium",
+                  "projectName": "ui-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8490,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:12:27.925Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "72a16c6dce9ae7554f24-66d3972acab922274bf9",
+              "file": "ui/cart-checkout.ui.spec.ts",
+              "line": 59,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ui\\catalog.ui.spec.ts",
+      "file": "ui/catalog.ui.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "UI - Catalog and product page",
+          "file": "ui/catalog.ui.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "home page lists products with names and prices",
+              "ok": true,
+              "tags": [
+                "smoke",
+                "ui",
+                "catalog"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "ui-chromium",
+                  "projectName": "ui-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 2445,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:12:30.514Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "02e3d31f5f03e6528b27-2504446ca0cb782d306e",
+              "file": "ui/catalog.ui.spec.ts",
+              "line": 4,
+              "column": 3
+            },
+            {
+              "title": "search narrows the list to matching products",
+              "ok": true,
+              "tags": [
+                "regression",
+                "ui",
+                "catalog"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "ui-chromium",
+                  "projectName": "ui-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 2693,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:12:32.976Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "02e3d31f5f03e6528b27-2566449f947f253e05cc",
+              "file": "ui/catalog.ui.spec.ts",
+              "line": 12,
+              "column": 3
+            },
+            {
+              "title": "opening a product shows its detail page",
+              "ok": true,
+              "tags": [
+                "smoke",
+                "ui",
+                "catalog"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "ui-chromium",
+                  "projectName": "ui-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 2674,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:12:33.890Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "02e3d31f5f03e6528b27-20689d9e1bf6675ace98",
+              "file": "ui/catalog.ui.spec.ts",
+              "line": 27,
+              "column": 3
+            },
+            {
+              "title": "the UI shows the same product the API returns",
+              "ok": true,
+              "tags": [
+                "regression",
+                "ui",
+                "catalog"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "ui-chromium",
+                  "projectName": "ui-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 3086,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:12:35.694Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "02e3d31f5f03e6528b27-31138380bd27b1bd8c46",
+              "file": "ui/catalog.ui.spec.ts",
+              "line": 41,
+              "column": 3
+            },
+            {
+              "title": "adding a product updates the cart badge",
+              "ok": true,
+              "tags": [
+                "smoke",
+                "ui",
+                "cart"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "ui-chromium",
+                  "projectName": "ui-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 4334,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:12:36.068Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "02e3d31f5f03e6528b27-e80f6703a3ddab9de47c",
+              "file": "ui/catalog.ui.spec.ts",
+              "line": 48,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ui\\mocked-network.ui.spec.ts",
+      "file": "ui/mocked-network.ui.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "UI - Catalog under controlled network conditions",
+          "file": "ui/mocked-network.ui.spec.ts",
+          "line": 13,
+          "column": 6,
+          "specs": [
+            {
+              "title": "shows a \"no products\" message when the API returns an empty list",
+              "ok": true,
+              "tags": [
+                "regression",
+                "ui",
+                "catalog",
+                "mocked"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "ui-chromium",
+                  "projectName": "ui-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7113,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:12:36.467Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e7bca990abd840865847-d663ecb6470e89cdc212",
+              "file": "ui/mocked-network.ui.spec.ts",
+              "line": 14,
+              "column": 3
+            },
+            {
+              "title": "renders exactly the products the API sends (data from a mock)",
+              "ok": true,
+              "tags": [
+                "regression",
+                "ui",
+                "catalog",
+                "mocked"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "ui-chromium",
+                  "projectName": "ui-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 1776,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:12:36.612Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e7bca990abd840865847-380d320332dac07b5af9",
+              "file": "ui/mocked-network.ui.spec.ts",
+              "line": 25,
+              "column": 3
+            },
+            {
+              "title": "still renders products when the API is slow",
+              "ok": true,
+              "tags": [
+                "regression",
+                "ui",
+                "catalog",
+                "mocked"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "ui-chromium",
+                  "projectName": "ui-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5507,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:12:38.417Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e7bca990abd840865847-bbc858bcfaee11aadc6f",
+              "file": "ui/mocked-network.ui.spec.ts",
+              "line": 51,
+              "column": 3
+            },
+            {
+              "title": "keeps the request that the UI sends observable",
+              "ok": true,
+              "tags": [
+                "regression",
+                "ui",
+                "catalog",
+                "mocked"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "ui-chromium",
+                  "projectName": "ui-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 1514,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:12:38.821Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e7bca990abd840865847-04b4cbbf8a3a9f988937",
+              "file": "ui/mocked-network.ui.spec.ts",
+              "line": 63,
+              "column": 3
+            },
+            {
+              "title": "UI-DEF-1: tells the user when the product list fails to load",
+              "ok": true,
+              "tags": [
+                "ui",
+                "catalog",
+                "mocked",
+                "known-defect"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "fail",
+                      "description": "Candidate defect: HTTP 500 from the products API leaves a blank page with no message",
+                      "location": {
+                        "file": "D:\\nosave\\Playwirght\\tests\\ui\\mocked-network.ui.spec.ts",
+                        "line": 74,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "failed",
+                  "projectId": "ui-chromium",
+                  "projectName": "ui-chromium",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 2,
+                      "status": "failed",
+                      "duration": 11521,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText(/error|went wrong|try again|unavailable|failed/i)\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText(/error|went wrong|try again|unavailable|failed/i) with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText(/error|went wrong|try again|unavailable|failed/i)\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText(/error|went wrong|try again|unavailable|failed/i)\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText(/error|went wrong|try again|unavailable|failed/i) with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText(/error|went wrong|try again|unavailable|failed/i)\u001b[22m\n\n    at D:\\nosave\\Playwirght\\tests\\ui\\mocked-network.ui.spec.ts:81:84",
+                        "location": {
+                          "file": "D:\\nosave\\Playwirght\\tests\\ui\\mocked-network.ui.spec.ts",
+                          "column": 84,
+                          "line": 81
+                        },
+                        "snippet": "  79 |     await catalogPage.open();\n  80 |\n> 81 |     await expect(page.getByText(/error|went wrong|try again|unavailable|failed/i)).toBeVisible();\n     |                                                                                    ^\n  82 |   });\n  83 | });\n  84 |"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\nosave\\Playwirght\\tests\\ui\\mocked-network.ui.spec.ts",
+                            "column": 84,
+                            "line": 81
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText(/error|went wrong|try again|unavailable|failed/i)\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText(/error|went wrong|try again|unavailable|failed/i) with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText(/error|went wrong|try again|unavailable|failed/i)\u001b[22m\n\n\n  79 |     await catalogPage.open();\n  80 |\n> 81 |     await expect(page.getByText(/error|went wrong|try again|unavailable|failed/i)).toBeVisible();\n     |                                                                                    ^\n  82 |   });\n  83 | });\n  84 |\n    at D:\\nosave\\Playwirght\\tests\\ui\\mocked-network.ui.spec.ts:81:84"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T08:12:40.358Z",
+                      "annotations": [
+                        {
+                          "type": "fail",
+                          "description": "Candidate defect: HTTP 500 from the products API leaves a blank page with no message",
+                          "location": {
+                            "file": "D:\\nosave\\Playwirght\\tests\\ui\\mocked-network.ui.spec.ts",
+                            "line": 74,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\nosave\\Playwirght\\test-results\\mocked-network.ui-UI---Cat-de877--product-list-fails-to-load-ui-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\nosave\\Playwirght\\tests\\ui\\mocked-network.ui.spec.ts",
+                        "column": 84,
+                        "line": 81
+                      }
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e7bca990abd840865847-598856c024bd026094a7",
+              "file": "ui/mocked-network.ui.spec.ts",
+              "line": 73,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "e2e\\customer-journeys.e2e.spec.ts",
+      "file": "e2e/customer-journeys.e2e.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "customer journeys",
+          "file": "e2e/customer-journeys.e2e.spec.ts",
+          "line": 11,
+          "column": 6,
+          "specs": [
+            {
+              "title": "new customer: register -> sign in -> find product -> buy -> order exists",
+              "ok": true,
+              "tags": [
+                "e2e",
+                "smoke",
+                "checkout"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "e2e",
+                  "projectName": "e2e",
+                  "results": [
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 16455,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "register through the UI",
+                          "duration": 4956
+                        },
+                        {
+                          "title": "sign in through the UI",
+                          "duration": 986
+                        },
+                        {
+                          "title": "find the product by search and open it",
+                          "duration": 2004
+                        },
+                        {
+                          "title": "add to cart and pay",
+                          "duration": 5868
+                        }
+                      ],
+                      "startTime": "2026-12-08T08:12:42.633Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4f27ee857bfdc0b331bd-b1d0ee05979324371f54",
+              "file": "e2e/customer-journeys.e2e.spec.ts",
+              "line": 12,
+              "column": 3
+            },
+            {
+              "title": "guest is asked to sign in at checkout, then completes the order",
+              "ok": true,
+              "tags": [
+                "e2e",
+                "regression",
+                "checkout"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "e2e",
+                  "projectName": "e2e",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 10198,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "guest puts a product in the cart",
+                          "duration": 4162
+                        },
+                        {
+                          "title": "checkout asks the guest to sign in",
+                          "duration": 624
+                        },
+                        {
+                          "title": "billing and payment",
+                          "duration": 2513
+                        }
+                      ],
+                      "startTime": "2026-12-08T08:12:47.434Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4f27ee857bfdc0b331bd-64d3fc58583ea95bf9eb",
+              "file": "e2e/customer-journeys.e2e.spec.ts",
+              "line": 63,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-08T08:11:19.936Z",
+    "duration": 100235.999,
+    "expected": 91,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

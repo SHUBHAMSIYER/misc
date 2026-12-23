@@ -1,0 +1,13 @@
+﻿
+Running 8 tests using 2 workers, shard 1 of 3
+
+  ok 2 [api] › tests\api\access-control.api.spec.ts:14:5 › API - Access control › GET /users rejects an anonymous caller with 401 @smoke @api @security (804ms)
+  ok 1 [api] › tests\api\access-control.api.spec.ts:14:5 › API - Access control › GET /reports/total-sales-of-years rejects an anonymous caller with 401 @smoke @api @security (861ms)
+  ok 3 [api] › tests\api\access-control.api.spec.ts:14:5 › API - Access control › GET /reports/top10-purchased-products rejects an anonymous caller with 401 @smoke @api @security (486ms)
+  ok 4 [api] › tests\api\auth.api.spec.ts:5:3 › API - Registration › registers a new user @smoke @api @auth (659ms)
+  ok 6 [api] › tests\api\auth.api.spec.ts:73:3 › API - Login and session › profile endpoint requires a token @smoke @api @auth (499ms)
+  ok 5 [api] › tests\api\auth.api.spec.ts:51:3 › API - Login and session › logs in with valid credentials and returns a bearer token @smoke @api @auth (1.3s)
+  ok 8 [api] › tests\api\cart.api.spec.ts:5:3 › API - Cart › creates an empty cart @smoke @api @cart (512ms)
+  ok 7 [api] › tests\api\auth.api.spec.ts:79:3 › API - Login and session › profile endpoint returns the logged-in user @smoke @api @auth (1.7s)
+
+  8 passed (4.6s)

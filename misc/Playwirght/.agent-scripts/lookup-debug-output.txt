@@ -1,0 +1,104 @@
+﻿
+Running 12 tests using 6 workers
+
+[1/12] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:37:3 › UI - Checkout › the app fills street, city and state from the postcode @regression @ui @checkout
+[2/12] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:37:3 › UI - Checkout › the app fills street, city and state from the postcode @regression @ui @checkout
+[3/12] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:37:3 › UI - Checkout › the app fills street, city and state from the postcode @regression @ui @checkout
+[4/12] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:37:3 › UI - Checkout › the app fills street, city and state from the postcode @regression @ui @checkout
+[5/12] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:37:3 › UI - Checkout › the app fills street, city and state from the postcode @regression @ui @checkout
+[6/12] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:37:3 › UI - Checkout › the app fills street, city and state from the postcode @regression @ui @checkout
+[ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:37:3 › UI - Checkout › the app fills street, city and state from the postcode @regression @ui @checkout
+LOOKUP-REQ https://api.practicesoftwaretesting.com/postcode-lookup?country=NL&postcode=1234AA&house_number=12
+
+LOOKUP-REQ https://api.practicesoftwaretesting.com/postcode-lookup?country=NL&postcode=1234AA&house_number=12
+
+[ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:37:3 › UI - Checkout › the app fills street, city and state from the postcode @regression @ui @checkout
+LOOKUP-REQ https://api.practicesoftwaretesting.com/postcode-lookup?country=NL&postcode=1012AB&house_number=12
+
+LOOKUP-REQ https://api.practicesoftwaretesting.com/postcode-lookup?country=NL&postcode=1012AB&house_number=12
+
+[ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:37:3 › UI - Checkout › the app fills street, city and state from the postcode @regression @ui @checkout
+LOOKUP-REQ https://api.practicesoftwaretesting.com/postcode-lookup?country=NL&postcode=1012AB&house_number=12
+
+[ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:37:3 › UI - Checkout › the app fills street, city and state from the postcode @regression @ui @checkout
+LOOKUP-REQ https://api.practicesoftwaretesting.com/postcode-lookup?country=NL&postcode=1012AB&house_number=12
+
+LOOKUP-REQ https://api.practicesoftwaretesting.com/postcode-lookup?country=NL&postcode=1012AB&house_number=12
+
+[ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:37:3 › UI - Checkout › the app fills street, city and state from the postcode @regression @ui @checkout
+LOOKUP-REQ https://api.practicesoftwaretesting.com/postcode-lookup?country=NL&postcode=1012AB&house_number=12
+
+[ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:37:3 › UI - Checkout › the app fills street, city and state from the postcode @regression @ui @checkout
+LOOKUP-REQ https://api.practicesoftwaretesting.com/postcode-lookup?country=NL&postcode=1012AB&house_number=12
+
+[ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:37:3 › UI - Checkout › the app fills street, city and state from the postcode @regression @ui @checkout
+LOOKUP-REQ https://api.practicesoftwaretesting.com/postcode-lookup?country=NL&postcode=1012AB&house_number=12
+
+[ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:37:3 › UI - Checkout › the app fills street, city and state from the postcode @regression @ui @checkout
+LOOKUP-REQ https://api.practicesoftwaretesting.com/postcode-lookup?country=NL&postcode=1012AB&house_number=12
+
+[7/12] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:37:3 › UI - Checkout › the app fills street, city and state from the postcode @regression @ui @checkout
+[8/12] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:37:3 › UI - Checkout › the app fills street, city and state from the postcode @regression @ui @checkout
+[9/12] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:37:3 › UI - Checkout › the app fills street, city and state from the postcode @regression @ui @checkout
+[10/12] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:37:3 › UI - Checkout › the app fills street, city and state from the postcode @regression @ui @checkout
+[11/12] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:37:3 › UI - Checkout › the app fills street, city and state from the postcode @regression @ui @checkout
+[12/12] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:37:3 › UI - Checkout › the app fills street, city and state from the postcode @regression @ui @checkout
+[ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:37:3 › UI - Checkout › the app fills street, city and state from the postcode @regression @ui @checkout
+LOOKUP-REQ https://api.practicesoftwaretesting.com/postcode-lookup?country=NL&postcode=1012AB&house_number=12
+
+LOOKUP-REQ https://api.practicesoftwaretesting.com/postcode-lookup?country=NL&postcode=1012AB&house_number=12
+
+[ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:37:3 › UI - Checkout › the app fills street, city and state from the postcode @regression @ui @checkout
+LOOKUP-REQ https://api.practicesoftwaretesting.com/postcode-lookup?country=NL&postcode=1012AB&house_number=12
+
+[ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:37:3 › UI - Checkout › the app fills street, city and state from the postcode @regression @ui @checkout
+LOOKUP-REQ https://api.practicesoftwaretesting.com/postcode-lookup?country=NL&postcode=1012AB&house_number=12
+
+LOOKUP-REQ https://api.practicesoftwaretesting.com/postcode-lookup?country=NL&postcode=1012AB&house_number=12
+
+[ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:37:3 › UI - Checkout › the app fills street, city and state from the postcode @regression @ui @checkout
+LOOKUP-REQ https://api.practicesoftwaretesting.com/postcode-lookup?country=NL&postcode=1234AA&house_number=12
+
+LOOKUP-REQ https://api.practicesoftwaretesting.com/postcode-lookup?country=NL&postcode=1234AA&house_number=12
+
+[ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:37:3 › UI - Checkout › the app fills street, city and state from the postcode @regression @ui @checkout
+LOOKUP-REQ https://api.practicesoftwaretesting.com/postcode-lookup?country=NL&postcode=1012AB&house_number=12
+
+LOOKUP-REQ https://api.practicesoftwaretesting.com/postcode-lookup?country=NL&postcode=1012AB&house_number=12
+
+[ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:37:3 › UI - Checkout › the app fills street, city and state from the postcode @regression @ui @checkout
+LOOKUP-REQ https://api.practicesoftwaretesting.com/postcode-lookup?country=NL&postcode=1234AA&house_number=12
+
+LOOKUP-REQ https://api.practicesoftwaretesting.com/postcode-lookup?country=NL&postcode=1234AA&house_number=12
+
+[ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:37:3 › UI - Checkout › the app fills street, city and state from the postcode @regression @ui @checkout
+LOOKUP-REQ https://api.practicesoftwaretesting.com/postcode-lookup?country=NL&postcode=1012AB&house_number=12
+
+LOOKUP-REQ https://api.practicesoftwaretesting.com/postcode-lookup?country=NL&postcode=1012AB&house_number=12
+
+  1) [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:37:3 › UI - Checkout › the app fills street, city and state from the postcode @regression @ui @checkout 
+
+    TimeoutError: page.waitForResponse: Timeout 15000ms exceeded while waiting for event "response"
+
+       at ..\src\pages\CheckoutPage.ts:73
+
+      71 |     // number). Only the answer for the COMPLETE address is the one to wait for.
+      72 |     this.page.on('request', (r) => { if (r.url().includes('postcode-lookup')) console.log('LOOKUP-REQ', r.url()); }); // TEMP-DEBUG
+    > 73 |     const finalLookup = this.page.waitForResponse(
+         |                                   ^
+      74 |       (r) =>
+      75 |         r.url().includes('/postcode-lookup') &&
+      76 |         r.url().includes(`house_number=${houseNumber}`) &&
+        at CheckoutPage.fillBilling (D:\nosave\Playwirght\src\pages\CheckoutPage.ts:73:35)
+        at D:\nosave\Playwirght\tests\ui\cart-checkout.ui.spec.ts:42:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\cart-checkout.ui-UI---Chec-95b8f-and-state-from-the-postcode-ui-chromium-repeat9\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\cart-checkout.ui-UI---Chec-95b8f-and-state-from-the-postcode-ui-chromium-repeat9\error-context.md
+
+
+  1 failed
+    [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:37:3 › UI - Checkout › the app fills street, city and state from the postcode @regression @ui @checkout 
+  11 passed (38.6s)

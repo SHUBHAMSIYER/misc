@@ -1,0 +1,168 @@
+﻿
+Running 63 tests using 4 workers
+
+[1/63] [ui-chromium] › tests\ui\auth.ui.spec.ts:18:3 › UI - Authentication › a visitor without a session is sent to the login page @regression @ui @auth
+[2/63] [ui-chromium] › tests\ui\auth.ui.spec.ts:11:3 › UI - Authentication › a user created through the API is already signed in (no login screen) @smoke @ui @auth
+[3/63] [ui-chromium] › tests\ui\auth.ui.spec.ts:24:3 › UI - Authentication › a signed-in user can sign out @regression @ui @auth
+[4/63] [ui-chromium] › tests\ui\auth.ui.spec.ts:4:3 › UI - Authentication › a registered user can sign in through the login form @smoke @ui @auth
+[5/63] [ui-chromium] › tests\ui\auth.ui.spec.ts:34:3 › UI - Authentication › the login screen rejects a wrong password @regression @ui @auth
+[6/63] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:7:3 › UI - Cart › a cart prepared through the API is shown in the UI @smoke @ui @cart
+[7/63] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:14:3 › UI - Cart › cart total equals the price the customer pays @regression @ui @cart
+[8/63] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:20:3 › UI - Cart › changing the quantity updates line price and total @regression @ui @cart
+[9/63] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:33:3 › UI - Checkout › the app fills street, city and state from the postcode @regression @ui @checkout
+[10/63] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:45:3 › UI - Checkout › a signed-in user can place an order, and the API has it @smoke @ui @e2e @checkout
+[11/63] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:55:3 › UI - Checkout › a placed order carries the cart total @regression @ui @checkout
+[12/63] [ui-chromium] › tests\ui\catalog.ui.spec.ts:4:3 › UI - Catalog and product page › home page lists products with names and prices @smoke @ui @catalog
+[13/63] [ui-chromium] › tests\ui\catalog.ui.spec.ts:12:3 › UI - Catalog and product page › search narrows the list to matching products @regression @ui @catalog
+[14/63] [ui-chromium] › tests\ui\catalog.ui.spec.ts:27:3 › UI - Catalog and product page › opening a product shows its detail page @smoke @ui @catalog
+[15/63] [ui-chromium] › tests\ui\catalog.ui.spec.ts:40:3 › UI - Catalog and product page › the UI shows the same product the API returns @regression @ui @catalog
+[16/63] [ui-chromium] › tests\ui\catalog.ui.spec.ts:47:3 › UI - Catalog and product page › adding a product updates the cart badge @smoke @ui @cart
+[17/63] [ui-chromium] › tests\ui\mocked-network.ui.spec.ts:14:3 › UI - Catalog under controlled network conditions › shows a "no products" message when the API returns an empty list @regression @ui @catalog @mocked
+[18/63] [ui-chromium] › tests\ui\mocked-network.ui.spec.ts:25:3 › UI - Catalog under controlled network conditions › renders exactly the products the API sends (data from a mock) @regression @ui @catalog @mocked
+[19/63] [ui-chromium] › tests\ui\mocked-network.ui.spec.ts:51:3 › UI - Catalog under controlled network conditions › still renders products when the API is slow @regression @ui @catalog @mocked
+[20/63] [ui-chromium] › tests\ui\mocked-network.ui.spec.ts:63:3 › UI - Catalog under controlled network conditions › keeps the request that the UI sends observable @regression @ui @catalog @mocked
+[21/63] [ui-chromium] › tests\ui\mocked-network.ui.spec.ts:73:3 › UI - Catalog under controlled network conditions › UI-DEF-1: tells the user when the product list fails to load @ui @catalog @mocked @known-defect
+  1) [ui-chromium] › tests\ui\catalog.ui.spec.ts:40:3 › UI - Catalog and product page › the UI shows the same product the API returns @regression @ui @catalog 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByTestId('product-name')
+    Expected: "Safety Helmet Face Shield"
+    Received: " Safety Helmet Face Shield  ECO"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" getByTestId('product-name') with timeout 5000ms
+      - waiting for getByTestId('product-name')
+        8 × locator resolved to <h1 data-test="product-name" _ngcontent-ng-c2605822289="">…</h1>
+          - unexpected value " Safety Helmet Face Shield  ECO"
+
+
+      41 |     await productPage.open(inStockProduct.id);
+      42 |
+    > 43 |     await expect(productPage.name).toHaveText(inStockProduct.name);
+         |                                    ^
+      44 |     await expect(productPage.unitPrice).toContainText(inStockProduct.price.toFixed(2));
+      45 |   });
+      46 |
+        at D:\nosave\Playwirght\tests\ui\catalog.ui.spec.ts:43:36
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\catalog.ui-UI---Catalog-an-5b3ac-ame-product-the-API-returns-ui-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\catalog.ui-UI---Catalog-an-5b3ac-ame-product-the-API-returns-ui-chromium\error-context.md
+
+
+[22/63] [ui-chromium] › tests\ui\auth.ui.spec.ts:4:3 › UI - Authentication › a registered user can sign in through the login form @smoke @ui @auth
+[23/63] [ui-chromium] › tests\ui\auth.ui.spec.ts:11:3 › UI - Authentication › a user created through the API is already signed in (no login screen) @smoke @ui @auth
+[24/63] [ui-chromium] › tests\ui\auth.ui.spec.ts:18:3 › UI - Authentication › a visitor without a session is sent to the login page @regression @ui @auth
+[25/63] [ui-chromium] › tests\ui\auth.ui.spec.ts:24:3 › UI - Authentication › a signed-in user can sign out @regression @ui @auth
+[26/63] [ui-chromium] › tests\ui\auth.ui.spec.ts:34:3 › UI - Authentication › the login screen rejects a wrong password @regression @ui @auth
+[27/63] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:7:3 › UI - Cart › a cart prepared through the API is shown in the UI @smoke @ui @cart
+[28/63] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:14:3 › UI - Cart › cart total equals the price the customer pays @regression @ui @cart
+[29/63] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:20:3 › UI - Cart › changing the quantity updates line price and total @regression @ui @cart
+[30/63] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:33:3 › UI - Checkout › the app fills street, city and state from the postcode @regression @ui @checkout
+[31/63] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:45:3 › UI - Checkout › a signed-in user can place an order, and the API has it @smoke @ui @e2e @checkout
+[32/63] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:55:3 › UI - Checkout › a placed order carries the cart total @regression @ui @checkout
+[33/63] [ui-chromium] › tests\ui\catalog.ui.spec.ts:4:3 › UI - Catalog and product page › home page lists products with names and prices @smoke @ui @catalog
+[34/63] [ui-chromium] › tests\ui\catalog.ui.spec.ts:12:3 › UI - Catalog and product page › search narrows the list to matching products @regression @ui @catalog
+[35/63] [ui-chromium] › tests\ui\catalog.ui.spec.ts:27:3 › UI - Catalog and product page › opening a product shows its detail page @smoke @ui @catalog
+[36/63] [ui-chromium] › tests\ui\catalog.ui.spec.ts:40:3 › UI - Catalog and product page › the UI shows the same product the API returns @regression @ui @catalog
+[37/63] [ui-chromium] › tests\ui\catalog.ui.spec.ts:47:3 › UI - Catalog and product page › adding a product updates the cart badge @smoke @ui @cart
+[38/63] [ui-chromium] › tests\ui\mocked-network.ui.spec.ts:14:3 › UI - Catalog under controlled network conditions › shows a "no products" message when the API returns an empty list @regression @ui @catalog @mocked
+[39/63] [ui-chromium] › tests\ui\mocked-network.ui.spec.ts:25:3 › UI - Catalog under controlled network conditions › renders exactly the products the API sends (data from a mock) @regression @ui @catalog @mocked
+[40/63] [ui-chromium] › tests\ui\mocked-network.ui.spec.ts:51:3 › UI - Catalog under controlled network conditions › still renders products when the API is slow @regression @ui @catalog @mocked
+[41/63] [ui-chromium] › tests\ui\mocked-network.ui.spec.ts:63:3 › UI - Catalog under controlled network conditions › keeps the request that the UI sends observable @regression @ui @catalog @mocked
+[42/63] [ui-chromium] › tests\ui\mocked-network.ui.spec.ts:73:3 › UI - Catalog under controlled network conditions › UI-DEF-1: tells the user when the product list fails to load @ui @catalog @mocked @known-defect
+[43/63] [ui-chromium] › tests\ui\auth.ui.spec.ts:4:3 › UI - Authentication › a registered user can sign in through the login form @smoke @ui @auth
+[44/63] [ui-chromium] › tests\ui\auth.ui.spec.ts:11:3 › UI - Authentication › a user created through the API is already signed in (no login screen) @smoke @ui @auth
+[45/63] [ui-chromium] › tests\ui\auth.ui.spec.ts:18:3 › UI - Authentication › a visitor without a session is sent to the login page @regression @ui @auth
+[46/63] [ui-chromium] › tests\ui\auth.ui.spec.ts:24:3 › UI - Authentication › a signed-in user can sign out @regression @ui @auth
+[47/63] [ui-chromium] › tests\ui\auth.ui.spec.ts:34:3 › UI - Authentication › the login screen rejects a wrong password @regression @ui @auth
+[48/63] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:7:3 › UI - Cart › a cart prepared through the API is shown in the UI @smoke @ui @cart
+[49/63] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:14:3 › UI - Cart › cart total equals the price the customer pays @regression @ui @cart
+[50/63] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:20:3 › UI - Cart › changing the quantity updates line price and total @regression @ui @cart
+[51/63] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:33:3 › UI - Checkout › the app fills street, city and state from the postcode @regression @ui @checkout
+[52/63] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:45:3 › UI - Checkout › a signed-in user can place an order, and the API has it @smoke @ui @e2e @checkout
+[53/63] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:55:3 › UI - Checkout › a placed order carries the cart total @regression @ui @checkout
+[54/63] [ui-chromium] › tests\ui\catalog.ui.spec.ts:4:3 › UI - Catalog and product page › home page lists products with names and prices @smoke @ui @catalog
+[55/63] [ui-chromium] › tests\ui\catalog.ui.spec.ts:12:3 › UI - Catalog and product page › search narrows the list to matching products @regression @ui @catalog
+  2) [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:20:3 › UI - Cart › changing the quantity updates line price and total @regression @ui @cart 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('line-price')
+    Expected substring: "247.12"
+    Received string:    "$260.13"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" getByTestId('line-price') with timeout 5000ms
+      - waiting for getByTestId('line-price')
+        14 × locator resolved to <span data-test="line-price" _ngcontent-ng-c2879330868="">$260.13</span>
+           - unexpected value "$260.13"
+
+
+      25 |     await checkoutPage.quantityInput.press('Tab'); // commit the change
+      26 |
+    > 27 |     await expect(checkoutPage.linePrice).toContainText(expected);
+         |                                          ^
+      28 |     await expect(checkoutPage.cartTotal).toContainText(expected);
+      29 |   });
+      30 | });
+        at D:\nosave\Playwirght\tests\ui\cart-checkout.ui.spec.ts:27:42
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\cart-checkout.ui-UI---Cart-3e84a-pdates-line-price-and-total-ui-chromium-repeat2\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\cart-checkout.ui-UI---Cart-3e84a-pdates-line-price-and-total-ui-chromium-repeat2\error-context.md
+
+
+[56/63] [ui-chromium] › tests\ui\catalog.ui.spec.ts:27:3 › UI - Catalog and product page › opening a product shows its detail page @smoke @ui @catalog
+[57/63] [ui-chromium] › tests\ui\catalog.ui.spec.ts:40:3 › UI - Catalog and product page › the UI shows the same product the API returns @regression @ui @catalog
+[58/63] [ui-chromium] › tests\ui\catalog.ui.spec.ts:47:3 › UI - Catalog and product page › adding a product updates the cart badge @smoke @ui @cart
+  3) [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:45:3 › UI - Checkout › a signed-in user can place an order, and the API has it @smoke @ui @e2e @checkout 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText(/Thanks for your order/)
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText(/Thanks for your order/) with timeout 5000ms
+      - waiting for getByText(/Thanks for your order/)
+
+
+       at ..\src\pages\CheckoutPage.ts:87
+
+      85 |     await expect(this.paymentSuccess).toBeVisible();
+      86 |     await this.finishButton.click(); // "Confirm"
+    > 87 |     await expect(this.orderConfirmation).toBeVisible();
+         |                                          ^
+      88 |     const text = await this.orderConfirmation.innerText();
+      89 |     const match = text.match(/INV-\d+/);
+      90 |     if (!match) throw new Error(`No invoice number in confirmation text: "${text}"`);
+        at CheckoutPage.completePurchase (D:\nosave\Playwirght\src\pages\CheckoutPage.ts:87:42)
+        at D:\nosave\Playwirght\tests\ui\cart-checkout.ui.spec.ts:48:27
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\cart-checkout.ui-UI---Chec-21349-an-order-and-the-API-has-it-ui-chromium-repeat2\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\cart-checkout.ui-UI---Chec-21349-an-order-and-the-API-has-it-ui-chromium-repeat2\error-context.md
+
+
+[59/63] [ui-chromium] › tests\ui\mocked-network.ui.spec.ts:14:3 › UI - Catalog under controlled network conditions › shows a "no products" message when the API returns an empty list @regression @ui @catalog @mocked
+[60/63] [ui-chromium] › tests\ui\mocked-network.ui.spec.ts:25:3 › UI - Catalog under controlled network conditions › renders exactly the products the API sends (data from a mock) @regression @ui @catalog @mocked
+[61/63] [ui-chromium] › tests\ui\mocked-network.ui.spec.ts:51:3 › UI - Catalog under controlled network conditions › still renders products when the API is slow @regression @ui @catalog @mocked
+[62/63] [ui-chromium] › tests\ui\mocked-network.ui.spec.ts:63:3 › UI - Catalog under controlled network conditions › keeps the request that the UI sends observable @regression @ui @catalog @mocked
+[63/63] [ui-chromium] › tests\ui\mocked-network.ui.spec.ts:73:3 › UI - Catalog under controlled network conditions › UI-DEF-1: tells the user when the product list fails to load @ui @catalog @mocked @known-defect
+  3 failed
+    [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:20:3 › UI - Cart › changing the quantity updates line price and total @regression @ui @cart 
+    [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:45:3 › UI - Checkout › a signed-in user can place an order, and the API has it @smoke @ui @e2e @checkout 
+    [ui-chromium] › tests\ui\catalog.ui.spec.ts:40:3 › UI - Catalog and product page › the UI shows the same product the API returns @regression @ui @catalog 
+  60 passed (1.8m)

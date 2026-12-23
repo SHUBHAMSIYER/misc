@@ -1,0 +1,75 @@
+﻿
+Running 9 tests using 4 workers
+
+[1/9] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:54:3 › UI - Checkout › a placed order carries the cart total @regression @ui @checkout
+[2/9] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:13:3 › UI - Cart › cart total equals the unit price from the API @regression @ui @cart
+[3/9] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:13:3 › UI - Cart › cart total equals the unit price from the API @regression @ui @cart
+[4/9] [ui-chromium] › tests\ui\catalog.ui.spec.ts:40:3 › UI - Catalog and product page › the UI shows the same product the API returns @regression @ui @catalog
+[5/9] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:54:3 › UI - Checkout › a placed order carries the cart total @regression @ui @checkout
+[6/9] [ui-chromium] › tests\ui\catalog.ui.spec.ts:40:3 › UI - Catalog and product page › the UI shows the same product the API returns @regression @ui @catalog
+  1) [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:13:3 › UI - Cart › cart total equals the unit price from the API @regression @ui @cart 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('cart-total')
+    Expected substring: "24.26"
+    Received string:    "$23.05"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" getByTestId('cart-total') with timeout 5000ms
+      - waiting for getByTestId('cart-total')
+        7 × locator resolved to <td data-test="cart-total" class="col-md-2 text-end" _ngcontent-ng-c2879330868="">$23.05</td>
+          - unexpected value "$23.05"
+
+
+      14 |     await checkoutPage.open();
+      15 |
+    > 16 |     await expect(checkoutPage.cartTotal).toContainText(seededCart.product.price.toFixed(2));
+         |                                          ^
+      17 |   });
+      18 |
+      19 |   test('changing the quantity updates line price and total', { tag: ['@regression', '@ui', '@cart'] }, async ({ signedInPage, seededCart, checkoutPage }) => {
+        at D:\nosave\Playwirght\tests\ui\cart-checkout.ui.spec.ts:16:42
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\cart-checkout.ui-UI---Cart-55170-the-unit-price-from-the-API-ui-chromium-repeat1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\cart-checkout.ui-UI---Cart-55170-the-unit-price-from-the-API-ui-chromium-repeat1\error-context.md
+
+
+[7/9] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:13:3 › UI - Cart › cart total equals the unit price from the API @regression @ui @cart
+[8/9] [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:54:3 › UI - Checkout › a placed order carries the cart total @regression @ui @checkout
+[9/9] [ui-chromium] › tests\ui\catalog.ui.spec.ts:40:3 › UI - Catalog and product page › the UI shows the same product the API returns @regression @ui @catalog
+  2) [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:54:3 › UI - Checkout › a placed order carries the cart total @regression @ui @checkout 
+
+    Error: expect(received).toBeCloseTo(expected, precision)
+
+    Expected: 18.58
+    Received: 17.65
+
+    Expected precision:    2
+    Expected difference: < 0.005
+    Received difference:   0.9299999999999997
+
+      57 |
+      58 |     const orders = await (await invoicesApi.list(authToken)).json();
+    > 59 |     expect(orders.data[0].total).toBeCloseTo(seededCart.product.price, 2);
+         |                                  ^
+      60 |   });
+      61 | });
+      62 |
+        at D:\nosave\Playwirght\tests\ui\cart-checkout.ui.spec.ts:59:34
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\cart-checkout.ui-UI---Chec-9a44c-rder-carries-the-cart-total-ui-chromium-repeat2\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\cart-checkout.ui-UI---Chec-9a44c-rder-carries-the-cart-total-ui-chromium-repeat2\error-context.md
+
+
+  2 failed
+    [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:13:3 › UI - Cart › cart total equals the unit price from the API @regression @ui @cart 
+    [ui-chromium] › tests\ui\cart-checkout.ui.spec.ts:54:3 › UI - Checkout › a placed order carries the cart total @regression @ui @checkout 
+  7 passed (28.8s)

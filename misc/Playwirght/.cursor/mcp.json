@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "C:\\Users\\sir5\\AppData\\Local\\node-portable\\node-v22.14.0-win-x64\\npx.cmd",
+      "args": [
+        "-y",
+        "@playwright/mcp@latest",
+        "--allowed-hosts",
+        "playground.qatools.dev",
+        "*"
+      ],
+      "env": {
+        "PATH": "C:\\Users\\sir5\\AppData\\Local\\node-portable\\node-v22.14.0-win-x64;C:\\Windows\\system32;C:\\Windows"
+      }
+    }
+  }
+}

@@ -1,0 +1,350 @@
+﻿
+=== step 1: cart  (/checkout)
+div[notification-bar]
+a[nav-home] "Home"
+button[nav-categories] "Categories"
+a[nav-hand-tools] "Hand Tools"
+a[nav-power-tools] "Power Tools"
+a[nav-other] "Other"
+a[nav-special-tools] "Special Tools"
+a[nav-rentals] "Rentals"
+a[nav-contact] "Contact"
+button[nav-menu] "Explore User"
+a[nav-my-account] "My account"
+a[nav-my-favorites] "My favorites"
+a[nav-my-profile] "My profile"
+a[nav-my-invoices] "My invoices"
+a[nav-my-messages] "My messages"
+a[nav-sign-out] "Sign out"
+a[nav-cart]
+span[cart-quantity] "1"
+button[language-select]
+a[lang-de] "DE"
+a[lang-el] "EL"
+a[lang-en] "EN"
+a[lang-es] "ES"
+a[lang-fr] "FR"
+a[lang-nl] "NL"
+a[lang-tr] "TR"
+span[product-title] "Combination Pliers"
+input[product-quantity]
+span[product-price] "$14.15"
+span[line-price] "$14.15"
+td[cart-total] "$14.15"
+button[continue-shopping] "Continue Shopping"
+button[proceed-1] "Proceed to checkout"
+button[proceed-2] "Proceed to checkout"
+select[country]
+small[postcode-lookup-hint] "Enter country, postal code and house number. We will fill in the rest "
+input[postal_code]
+input[house_number]
+div[postcode-lookup-loading]
+input[street]
+input[city]
+input[state]
+button[proceed-3] "Proceed to checkout"
+select[payment-method]
+button[finish] "Check payment"
+div[footer-explore]
+a[footer-learn-courses]
+a[footer-learn-spector]
+a[footer-learn-github]
+button[chat-toggle]
+button[live-activity-toggle]
+
+=== step 2: sign-in step (already signed in)  (/checkout)
+div[notification-bar]
+a[nav-home] "Home"
+button[nav-categories] "Categories"
+a[nav-hand-tools] "Hand Tools"
+a[nav-power-tools] "Power Tools"
+a[nav-other] "Other"
+a[nav-special-tools] "Special Tools"
+a[nav-rentals] "Rentals"
+a[nav-contact] "Contact"
+button[nav-menu] "Explore User"
+a[nav-my-account] "My account"
+a[nav-my-favorites] "My favorites"
+a[nav-my-profile] "My profile"
+a[nav-my-invoices] "My invoices"
+a[nav-my-messages] "My messages"
+a[nav-sign-out] "Sign out"
+a[nav-cart]
+span[cart-quantity] "1"
+button[language-select]
+a[lang-de] "DE"
+a[lang-el] "EL"
+a[lang-en] "EN"
+a[lang-es] "ES"
+a[lang-fr] "FR"
+a[lang-nl] "NL"
+a[lang-tr] "TR"
+span[product-title] "Combination Pliers"
+input[product-quantity]
+span[product-price] "$14.15"
+span[line-price] "$14.15"
+td[cart-total] "$14.15"
+button[continue-shopping] "Continue Shopping"
+button[proceed-1] "Proceed to checkout"
+button[proceed-2] "Proceed to checkout"
+select[country]
+small[postcode-lookup-hint] "Enter country, postal code and house number. We will fill in the rest "
+input[postal_code]
+input[house_number]
+input[street]
+input[city]
+input[state]
+button[proceed-3] "Proceed to checkout"
+select[payment-method]
+button[finish] "Check payment"
+div[footer-explore]
+a[footer-learn-courses]
+a[footer-learn-spector]
+a[footer-learn-github]
+button[chat-toggle]
+button[live-activity-toggle]
+
+=== step 3: billing (after postcode lookup)  (/checkout)
+div[notification-bar]
+a[nav-home] "Home"
+button[nav-categories] "Categories"
+a[nav-hand-tools] "Hand Tools"
+a[nav-power-tools] "Power Tools"
+a[nav-other] "Other"
+a[nav-special-tools] "Special Tools"
+a[nav-rentals] "Rentals"
+a[nav-contact] "Contact"
+button[nav-menu] "Explore User"
+a[nav-my-account] "My account"
+a[nav-my-favorites] "My favorites"
+a[nav-my-profile] "My profile"
+a[nav-my-invoices] "My invoices"
+a[nav-my-messages] "My messages"
+a[nav-sign-out] "Sign out"
+a[nav-cart]
+span[cart-quantity] "1"
+button[language-select]
+a[lang-de] "DE"
+a[lang-el] "EL"
+a[lang-en] "EN"
+a[lang-es] "ES"
+a[lang-fr] "FR"
+a[lang-nl] "NL"
+a[lang-tr] "TR"
+span[product-title] "Combination Pliers"
+input[product-quantity]
+span[product-price] "$14.15"
+span[line-price] "$14.15"
+td[cart-total] "$14.15"
+button[continue-shopping] "Continue Shopping"
+button[proceed-1] "Proceed to checkout"
+button[proceed-2] "Proceed to checkout"
+select[country]
+small[postcode-lookup-hint] "Enter country, postal code and house number. We will fill in the rest "
+input[postal_code]
+input[house_number]
+input[street]
+input[city]
+input[state]
+button[proceed-3] "Proceed to checkout"
+select[payment-method]
+button[finish] "Check payment"
+div[footer-explore]
+a[footer-learn-courses]
+a[footer-learn-spector]
+a[footer-learn-github]
+button[chat-toggle]
+button[live-activity-toggle]
+street/city/state values: Lesingel | Steensel | Noord-Holland
+country options: [
+  'Your country *',
+  'Albania',
+  'Åland Islands',
+  'Algeria',
+  'American Samoa',
+  'Andorra'
+]
+
+=== step 4: payment  (/checkout)
+div[notification-bar]
+a[nav-home] "Home"
+button[nav-categories] "Categories"
+a[nav-hand-tools] "Hand Tools"
+a[nav-power-tools] "Power Tools"
+a[nav-other] "Other"
+a[nav-special-tools] "Special Tools"
+a[nav-rentals] "Rentals"
+a[nav-contact] "Contact"
+button[nav-menu] "Explore User"
+a[nav-my-account] "My account"
+a[nav-my-favorites] "My favorites"
+a[nav-my-profile] "My profile"
+a[nav-my-invoices] "My invoices"
+a[nav-my-messages] "My messages"
+a[nav-sign-out] "Sign out"
+a[nav-cart]
+span[cart-quantity] "1"
+button[language-select]
+a[lang-de] "DE"
+a[lang-el] "EL"
+a[lang-en] "EN"
+a[lang-es] "ES"
+a[lang-fr] "FR"
+a[lang-nl] "NL"
+a[lang-tr] "TR"
+span[product-title] "Combination Pliers"
+input[product-quantity]
+span[product-price] "$14.15"
+span[line-price] "$14.15"
+td[cart-total] "$14.15"
+button[continue-shopping] "Continue Shopping"
+button[proceed-1] "Proceed to checkout"
+button[proceed-2] "Proceed to checkout"
+select[country]
+small[postcode-lookup-hint] "Enter country, postal code and house number. We will fill in the rest "
+input[postal_code]
+input[house_number]
+input[street]
+input[city]
+input[state]
+button[proceed-3] "Proceed to checkout"
+select[payment-method]
+button[finish] "Check payment"
+div[footer-explore]
+a[footer-learn-courses]
+a[footer-learn-spector]
+a[footer-learn-github]
+button[chat-toggle]
+button[live-activity-toggle]
+payment methods: [
+  '=Choose your payment method',
+  'bank-transfer=Bank Transfer',
+  'cash-on-delivery=Cash on Delivery',
+  'credit-card=Credit Card',
+  'buy-now-pay-later=Buy Now Pay Later',
+  'gift-card=Gift Card'
+]
+
+=== step 4: payment (cash on delivery)  (/checkout)
+div[notification-bar]
+a[nav-home] "Home"
+button[nav-categories] "Categories"
+a[nav-hand-tools] "Hand Tools"
+a[nav-power-tools] "Power Tools"
+a[nav-other] "Other"
+a[nav-special-tools] "Special Tools"
+a[nav-rentals] "Rentals"
+a[nav-contact] "Contact"
+button[nav-menu] "Explore User"
+a[nav-my-account] "My account"
+a[nav-my-favorites] "My favorites"
+a[nav-my-profile] "My profile"
+a[nav-my-invoices] "My invoices"
+a[nav-my-messages] "My messages"
+a[nav-sign-out] "Sign out"
+a[nav-cart]
+span[cart-quantity] "1"
+button[language-select]
+a[lang-de] "DE"
+a[lang-el] "EL"
+a[lang-en] "EN"
+a[lang-es] "ES"
+a[lang-fr] "FR"
+a[lang-nl] "NL"
+a[lang-tr] "TR"
+span[product-title] "Combination Pliers"
+input[product-quantity]
+span[product-price] "$14.15"
+span[line-price] "$14.15"
+td[cart-total] "$14.15"
+button[continue-shopping] "Continue Shopping"
+button[proceed-1] "Proceed to checkout"
+button[proceed-2] "Proceed to checkout"
+select[country]
+small[postcode-lookup-hint] "Enter country, postal code and house number. We will fill in the rest "
+input[postal_code]
+input[house_number]
+input[street]
+input[city]
+input[state]
+button[proceed-3] "Proceed to checkout"
+select[payment-method]
+button[finish] "Check payment"
+div[footer-explore]
+a[footer-learn-courses]
+a[footer-learn-spector]
+a[footer-learn-github]
+button[chat-toggle]
+button[live-activity-toggle]
+
+=== after finish (confirmation)  (/checkout)
+div[notification-bar]
+a[nav-home] "Home"
+button[nav-categories] "Categories"
+a[nav-hand-tools] "Hand Tools"
+a[nav-power-tools] "Power Tools"
+a[nav-other] "Other"
+a[nav-special-tools] "Special Tools"
+a[nav-rentals] "Rentals"
+a[nav-contact] "Contact"
+button[nav-menu] "Explore User"
+a[nav-my-account] "My account"
+a[nav-my-favorites] "My favorites"
+a[nav-my-profile] "My profile"
+a[nav-my-invoices] "My invoices"
+a[nav-my-messages] "My messages"
+a[nav-sign-out] "Sign out"
+a[nav-cart]
+span[cart-quantity] "1"
+button[language-select]
+a[lang-de] "DE"
+a[lang-el] "EL"
+a[lang-en] "EN"
+a[lang-es] "ES"
+a[lang-fr] "FR"
+a[lang-nl] "NL"
+a[lang-tr] "TR"
+span[product-title] "Combination Pliers"
+input[product-quantity]
+span[product-price] "$14.15"
+span[line-price] "$14.15"
+td[cart-total] "$14.15"
+button[continue-shopping] "Continue Shopping"
+button[proceed-1] "Proceed to checkout"
+button[proceed-2] "Proceed to checkout"
+select[country]
+small[postcode-lookup-hint] "Enter country, postal code and house number. We will fill in the rest "
+input[postal_code]
+input[house_number]
+input[street]
+input[city]
+input[state]
+button[proceed-3] "Proceed to checkout"
+select[payment-method]
+div[payment-success-message] "Payment was successful"
+button[finish] "Confirm"
+div[footer-explore]
+a[footer-learn-courses]
+a[footer-learn-spector]
+a[footer-learn-github]
+button[chat-toggle]
+button[live-activity-toggle]
+body text (confirmation): View the Documentation for this application. Practice Black Box Testing & Bug Hunting Testing Guide 🐛 Bug Hunting Home Categories Contact Explore User 1 EN CART 1 SIGN IN 2 BILLING ADDRESS 3 PAYMENT 4 Payment Payment Method Choose your payment method Bank Transfer Cash on Delivery Credit Card Buy Now Pay Later Gift Card Payment was successful Confirm LEARN & EXPLORE Learn Test Automation Hands-on
+FINAL url: https://practicesoftwaretesting.com/checkout
+FINAL ids: language-select
+product-title = Combination Pliers
+product-quantity
+product-price = $14.15
+line-price = $14.15
+cart-total = $14.15
+continue-shopping = Continue Shopping
+proceed-1 = Proceed to checkout
+proceed-2 = Proceed to checkout
+country
+postcode-lookup-hint = Enter country, postal code and house number. We will fill in the rest automatically.
+postal_code
+house_number
+street
+city
+state
+proceed-3 = Proceed to checkout
